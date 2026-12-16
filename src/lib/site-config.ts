@@ -1,7 +1,14 @@
+const isPreview = process.env.VERCEL_ENV === "preview";
+const resolvedUrl =
+  isPreview && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : (process.env.NEXT_PUBLIC_SITE_URL ?? "https://pinnaclebd.ltd");
+
 export const siteConfig = {
   name: "Pinnacle BD",
   legalName: "Pinnacle BD Ltd",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pinnaclebd.ltd",
+  isPreview,
+  url: resolvedUrl,
   description:
     "Pinnacle BD builds and operates Amazon FBA, Walmart, eBay, and TikTok Shop stores for owners who want marketplace margin without day-to-day operations.",
   contact: {

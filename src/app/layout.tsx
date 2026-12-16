@@ -42,6 +42,18 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
   },
+  ...(siteConfig.isPreview
+    ? {
+        robots: {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+          },
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
