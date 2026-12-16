@@ -3,21 +3,35 @@
 **Brand Name:** Pinnacle BD  
 **Repository / Workspace Folder:** `PinacleBD-Portfolio-Demo` (Note: folder/repo slug uses single `n`; all user-facing copy, metadata, and SEO tags must use **Pinnacle BD** with double `n`.)  
 **GitHub Remote:** `https://github.com/MtanvirA/PinacleBD-Portfolio-Demo.git`  
-**Current Phase:** Phase 0 — Repository Initialization, Source Asset Ingestion & Content Audit  
+**Current Phase:** Phase 1 — Next.js Foundation, Design System & Global Website Shell  
 
 ---
 
 ## 1. Locked Technical Architecture
 
-- **Framework:** Next.js (App Router)
-- **UI Library:** React
-- **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS + CSS Custom Properties
+- **Framework:** Next.js `16.5.2` (App Router, `cacheComponents: true`, `partialPrefetching: true`)
+- **UI Library:** React `19.3.1`
+- **Language:** TypeScript (`^5`, `strict: true`)
+- **Styling:** Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`) + CSS Custom Properties (`src/app/globals.css`)
+- **Typography:** `Plus_Jakarta_Sans` (`400`, `500`, `600`, `700`, `--font-sans`) and `IBM_Plex_Mono` (`400`, `500`, `--font-mono`) loaded via `next/font/google`
 - **Package Manager:** `npm`
-- **Visuals & Illustrations:** Custom CSS and hand-crafted, subject-specific SVG illustrations (no heavy WebGL/3D libraries)
-- **Motion & Scroll Interactions:** CSS transitions/animations + `IntersectionObserver`
+- **Visuals & Illustrations:** Custom CSS and hand-crafted, subject-specific SVG illustrations (no Framer Motion, GSAP, Three.js, or external icon libraries)
+- **Motion & Scroll Interactions:** Native CSS transitions/animations + `IntersectionObserver` (`src/components/ui/Reveal.tsx`) with `@media (prefers-reduced-motion: no-preference)` gating
 - **Deployment Target:** Vercel
 - **Rendering Strategy:** Primarily static, content-oriented corporate website (`SSG`). No database or complex backend infrastructure for the initial demonstration.
+
+### CSS Token Architecture (`src/app/globals.css`)
+
+- **Palette Tokens:** `--color-forest`, `--color-cream`, `--color-sage`, `--color-sky`, `--color-steel`, `--color-slate`, `--color-orange`
+- **Semantic Tokens:** `--bg-main` (`#F1E4CA`), `--bg-secondary` (`#FAF6EE`), `--bg-dark` (`#1C4834`), `--surface-card`, `--surface-dark-card`, `--text-primary` (`#14221B`), `--text-muted` (`#5D6C75`), `--text-on-dark` (`#F1E4CA`), `--text-on-dark-muted` (`#C7D1C8`), `--border-subtle`, `--border-strong`, `--border-on-dark`, `--accent-primary`, `--accent-primary-hover`, `--accent-signal`
+- **Motion Tokens:** `--ease-editorial`, `--duration-fast`, `--duration-base`, `--duration-slow`
+- **Responsive Type Scale:** `.type-display`, `.type-page`, `.type-section`, `.type-subhead`, `.type-body`, `.type-label` using CSS `clamp()`
+
+### Routing & Component Conventions
+
+- **Routes:** `/`, `/about`, `/services`, `/process`, `/case-studies`, `/blog`, `/contact`, plus `not-found.tsx`, `robots.ts`, and `sitemap.ts`
+- **Layout Primitives:** `Container`, `Section`, `SiteHeader` (native `<dialog>` mobile drawer), `SiteFooter`, `PageShellPlaceholder`
+- **UI Primitives:** `Button`, `IconLink`, `Eyebrow`, `SectionHeading`, `Reveal`
 
 ---
 

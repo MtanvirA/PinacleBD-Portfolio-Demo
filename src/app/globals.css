@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette (Exact Hex Values) */
+  --color-forest: #1C4834;
+  --color-cream: #F1E4CA;
+  --color-sage: #7A8768;
+  --color-sky: #74B5C8;
+  --color-steel: #6496AA;
+  --color-slate: #5D6C75;
+  --color-orange: #E98238;
+
+  /* Semantic Surface & Text Tokens */
+  --bg-main: #F1E4CA;
+  --bg-secondary: #FAF6EE;
+  --bg-dark: #1C4834;
+  --surface-card: #FAF6EE;
+  --surface-dark-card: #153728;
+
+  --text-primary: #14221B;
+  --text-muted: #5D6C75;
+  --text-on-dark: #F1E4CA;
+  --text-on-dark-muted: #C7D1C8;
+
+  --border-subtle: rgba(28, 72, 52, 0.16);
+  --border-strong: rgba(28, 72, 52, 0.36);
+  --border-on-dark: rgba(241, 228, 202, 0.22);
+
+  --accent-primary: #1C4834;
+  --accent-primary-hover: #153728;
+  --accent-signal: #E98238;
+
+  /* Motion & Timing Tokens */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: var(--color-forest);
+  --color-cream: var(--color-cream);
+  --color-sage: var(--color-sage);
+  --color-sky: var(--color-sky);
+  --color-steel: var(--color-steel);
+  --color-slate: var(--color-slate);
+  --color-orange: var(--color-orange);
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Editorial Type Scale */
+.type-display {
+  font-size: clamp(2.5rem, 4.6vw + 1rem, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.type-page {
+  font-size: clamp(2rem, 3.2vw + 0.9rem, 3.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.type-section {
+  font-size: clamp(1.625rem, 2.2vw + 0.75rem, 2.5rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.type-subhead {
+  font-size: clamp(1.1875rem, 1.1vw + 0.85rem, 1.5rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.type-body {
+  font-size: clamp(1rem, 0.25vw + 0.95rem, 1.09375rem);
+  line-height: 1.65;
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Accessible Focus Indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Native Modal Navigation Drawer */
+.nav-drawer {
+  inset: 0;
+  margin: 0;
+  margin-inline-start: auto;
+  width: min(22rem, 88dvw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.nav-drawer::backdrop {
+  background-color: rgba(20, 34, 27, 0.52);
+}
+
+/* Purposeful Scroll Reveal (static by default; motion only when preferred) */
+.reveal-surface {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-surface {
+    transition:
+      opacity var(--duration-slow) var(--ease-editorial),
+      transform var(--duration-slow) var(--ease-editorial);
+  }
+
+  .reveal-surface.is-pending {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .reveal-surface.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
