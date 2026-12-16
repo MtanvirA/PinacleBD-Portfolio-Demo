@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
-import { PageShellPlaceholder } from "@/components/layout/PageShellPlaceholder";
+import { PageClosingCTA } from "@/components/pages/PageClosingCTA";
+import { PostLaunchSection } from "@/components/process/PostLaunchSection";
+import { ProcessHero } from "@/components/process/ProcessHero";
+import { ProcessJourney } from "@/components/process/ProcessJourney";
+import { PROCESS_STAGES_DETAIL } from "@/content/process";
 
 export const metadata: Metadata = {
   title: "Process",
   description:
-    "How Pinnacle BD builds, launches, and scales managed e-commerce marketplace stores.",
+    "How Pinnacle BD builds, launches, and operates marketplace stores across four stages: Discovery, Store Setup, Research & Operations, and Optimisation & Growth.",
+  openGraph: {
+    title: "Process | Pinnacle BD",
+    description:
+      "How Pinnacle BD builds, launches, and operates marketplace stores across four stages.",
+  },
 };
 
 export default function ProcessPage() {
   return (
-    <PageShellPlaceholder
-      eyebrow="Our Process"
-      title="How a marketplace store gets built."
-      summary="Discovery and strategy, store setup, research and daily operations, and ongoing optimization."
-    />
+    <>
+      <ProcessHero />
+      <ProcessJourney stages={PROCESS_STAGES_DETAIL} />
+      <PostLaunchSection />
+      <PageClosingCTA
+        eyebrow="Start With Stage 1"
+        headlineLines={[
+          "Bring your capital and timeline",
+          "to a thirty-minute call.",
+        ]}
+        description="We will recommend the marketplace and operating structure that fits your situation, or tell you plainly if none of the four is a fit."
+        secondaryCta={{ label: "View Case Studies", href: "/case-studies" }}
+      />
+    </>
   );
 }

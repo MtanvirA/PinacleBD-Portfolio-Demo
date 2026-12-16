@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "text" | "on-dark";
+type ButtonVariant = "primary" | "secondary" | "secondary-on-dark" | "text" | "on-dark";
 type ButtonSize = "md" | "lg";
 
 interface BaseProps {
@@ -34,6 +34,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-[var(--color-forest)] text-[var(--color-cream)] border border-[var(--color-forest)] hover:bg-[#153728] hover:border-[#153728] active:bg-[#102b1f]",
   secondary:
     "bg-transparent text-[var(--color-forest)] border border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-[var(--color-cream)] active:bg-[#153728]",
+  "secondary-on-dark":
+    "bg-transparent text-[var(--color-cream)] border border-[var(--border-on-dark)] hover:border-[var(--color-cream)] hover:bg-[var(--color-cream)] hover:text-[var(--color-forest)]",
   text:
     "bg-transparent text-[var(--color-forest)] border border-transparent px-0 hover:text-[var(--color-orange)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--color-orange)]",
   "on-dark":

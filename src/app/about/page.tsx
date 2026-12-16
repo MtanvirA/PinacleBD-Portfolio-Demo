@@ -1,18 +1,43 @@
 import type { Metadata } from "next";
-import { PageShellPlaceholder } from "@/components/layout/PageShellPlaceholder";
+import {
+  AboutHero,
+  CompanyStorySection,
+  CoreCommitmentsSection,
+  MissionVisionSection,
+  OfficeShowcaseSection,
+  TeamDirectorySection,
+} from "@/components/about/AboutSections";
+import { PageClosingCTA } from "@/components/pages/PageClosingCTA";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Pinnacle BD, our mission, leadership, and marketplace operations team.",
+    "Meet Pinnacle BD's leadership and operations specialists managing Amazon, Walmart, eBay, and TikTok Shop stores in-house.",
+  openGraph: {
+    title: "About | Pinnacle BD",
+    description:
+      "Meet Pinnacle BD's leadership and operations specialists managing Amazon, Walmart, eBay, and TikTok Shop stores in-house.",
+  },
 };
 
 export default function AboutPage() {
   return (
-    <PageShellPlaceholder
-      eyebrow="About Pinnacle BD"
-      title="The team and standards behind every store."
-      summary="Company overview, mission and vision, core values, leadership, and operations specialists."
-    />
+    <>
+      <AboutHero />
+      <CompanyStorySection />
+      <MissionVisionSection />
+      <CoreCommitmentsSection />
+      <TeamDirectorySection />
+      <OfficeShowcaseSection />
+      <PageClosingCTA
+        eyebrow="Work With Pinnacle BD"
+        headlineLines={[
+          "Ready to see how the",
+          "operation runs day to day?",
+        ]}
+        description="Review our eight marketplace capabilities or schedule a thirty-minute call to discuss your capital and timeline."
+        secondaryCta={{ label: "Explore Services", href: "/services" }}
+      />
+    </>
   );
 }
