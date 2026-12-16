@@ -12,7 +12,10 @@ export function ConsultationCTA() {
     <Section tone="cream" bordered>
       <Container>
         <MotionReveal direction="up" clip>
-          <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--bg-dark)] p-8 text-[var(--text-on-dark)] sm:p-12 lg:p-14">
+          <div
+            data-cursor-effect="off"
+            className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--bg-dark)] p-8 text-[var(--text-on-dark)] sm:p-12 lg:p-14"
+          >
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="space-y-5 lg:col-span-6">
                 <Eyebrow index="09" label="Start a Conversation" tone="dark" />

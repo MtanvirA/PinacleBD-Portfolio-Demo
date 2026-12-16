@@ -41,7 +41,7 @@ export function FaqSection() {
             </MotionReveal>
           </div>
 
-          <div className="space-y-3 lg:col-span-8">
+          <div data-cursor-effect="off" className="space-y-3 lg:col-span-8">
             {HOMEPAGE_FAQS.map((item, idx) => {
               const isOpen = openId === item.id;
               const triggerId = `faq-trigger-${item.id}`;

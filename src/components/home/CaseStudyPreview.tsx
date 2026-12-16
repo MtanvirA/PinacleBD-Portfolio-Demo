@@ -98,7 +98,7 @@ export function CaseStudyPreview() {
         </div>
 
         {/* Asymmetrical 7/5 Feature + Complementary Composition */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <div data-cursor-effect="off" className="mt-12 grid gap-6 lg:grid-cols-12">
           {CASE_STUDIES_PREVIEW.map((study, idx) => {
             const isPrimary = idx === 0;
             return (

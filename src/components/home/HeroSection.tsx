@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { Container } from "@/components/layout/Container";
 import { MotionReveal } from "@/components/motion/MotionReveal";
@@ -9,6 +8,7 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HERO_CONTENT } from "@/content/home";
+import { HeroPixelDissolve } from "./HeroPixelDissolve";
 import { InteractiveHeroNetwork } from "./InteractiveHeroNetwork";
 
 export function HeroSection() {
@@ -82,35 +82,33 @@ export function HeroSection() {
           <div className="lg:col-span-6">
             <ParallaxLayer offsetY={16}>
               <MotionReveal direction="right" delay={0.14} clip>
-                <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-4 sm:p-5">
+                <div
+                  data-cursor-effect="off"
+                  className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-4 text-[var(--color-cream)] sm:p-5"
+                >
                   <div className="flex items-center justify-between px-1 pb-3">
-                    <span className="type-label text-[var(--color-forest)]">
+                    <span className="type-label text-[var(--color-orange)]">
                       {HERO_CONTENT.plateLabel}
                     </span>
-                    <span className="hidden rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] sm:inline-block">
-                      Hover canvas to reveal network
+                    <span className="hidden rounded-[var(--radius-pill)] border border-[var(--border-on-dark)] bg-[var(--color-forest)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-cream)] sm:inline-block">
+                      Hover artwork to dissolve
                     </span>
                   </div>
 
-                  <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                    <Image
-                      src={HERO_CONTENT.heroArtwork.src}
-                      alt={HERO_CONTENT.heroArtwork.alt}
-                      width={HERO_CONTENT.heroArtwork.width}
-                      height={HERO_CONTENT.heroArtwork.height}
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:hover:scale-[1.02]"
-                    />
-                  </div>
+                  <HeroPixelDissolve
+                    src={HERO_CONTENT.heroArtwork.src}
+                    alt={HERO_CONTENT.heroArtwork.alt}
+                    width={HERO_CONTENT.heroArtwork.width}
+                    height={HERO_CONTENT.heroArtwork.height}
+                  />
 
-                  <dl className="mt-4 grid gap-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-2">
+                  <dl className="mt-4 grid gap-4 border-t border-[var(--border-on-dark)] pt-4 sm:grid-cols-2">
                     {HERO_CONTENT.plateItems.map((item) => (
                       <div key={item.label}>
-                        <dt className="type-label text-[var(--color-steel)]">
+                        <dt className="type-label text-[var(--illus-mint)]">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 text-xs font-medium text-[var(--text-primary)] sm:text-sm">
+                        <dd className="mt-1 text-xs font-medium text-[var(--color-cream)] sm:text-sm">
                           {item.value}
                         </dd>
                       </div>

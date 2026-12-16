@@ -10,6 +10,13 @@
   --color-slate: #5D6C75;
   --color-orange: #E98238;
 
+  /* Supporting Illustration Palette (Illustrations & Contrast Backplates Only) */
+  --illus-teal: #2B8985;
+  --illus-ochre: #D7A64B;
+  --illus-coral: #D97855;
+  --illus-ink: #17352E;
+  --illus-mint: #B7D9CB;
+
   /* Semantic Surface & Text Tokens */
   --bg-main: #F1E4CA;
   --bg-secondary: #FAF6EE;

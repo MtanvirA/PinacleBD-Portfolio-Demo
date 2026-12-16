@@ -20,11 +20,11 @@ export function CapabilityScene({
           <circle cx="78" cy="46" r="3" fill="#7A8768" />
           <rect x="58" y="68" width="96" height="58" rx="4" fill="#FAF6EE" stroke="#6496AA" />
           <rect x="68" y="78" width="52" height="8" rx="2" fill="#1C4834" />
-          <rect x="68" y="92" width="76" height="5" rx="2" fill="#7A8768" />
+          <rect x="68" y="92" width="76" height="5" rx="2" fill="#2B8985" />
           <rect x="68" y="103" width="60" height="5" rx="2" fill="#7A8768" />
           <rect x="68" y="114" width="34" height="6" rx="3" fill="#E98238" />
-          <rect x="166" y="68" width="96" height="24" rx="4" fill="#74B5C8" fillOpacity="0.35" stroke="#6496AA" />
-          <rect x="166" y="100" width="96" height="26" rx="4" fill="#1C4834" />
+          <rect x="166" y="68" width="96" height="24" rx="4" fill="#2B8985" fillOpacity="0.28" stroke="#2B8985" />
+          <rect x="166" y="100" width="96" height="26" rx="4" fill="#17352E" />
           <rect x="176" y="110" width="48" height="6" rx="2" fill="#F1E4CA" />
           <rect x="20" y="154" width="280" height="12" rx="6" fill="#1C4834" />
         </svg>
@@ -67,9 +67,9 @@ export function CapabilityScene({
           <line x1="28" y1="68" x2="292" y2="68" stroke="#1C4834" strokeWidth="2.5" />
           <line x1="28" y1="118" x2="292" y2="118" stroke="#1C4834" strokeWidth="2.5" />
           <line x1="28" y1="162" x2="292" y2="162" stroke="#1C4834" strokeWidth="2.5" />
-          <rect x="44" y="34" width="38" height="34" rx="4" fill="#1C4834" />
-          <rect x="90" y="26" width="44" height="42" rx="4" fill="#7A8768" />
-          <rect x="142" y="38" width="36" height="30" rx="4" fill="#74B5C8" />
+          <rect x="44" y="34" width="38" height="34" rx="4" fill="#17352E" />
+          <rect x="90" y="26" width="44" height="42" rx="4" fill="#2B8985" />
+          <rect x="142" y="38" width="36" height="30" rx="4" fill="#D7A64B" />
           <rect x="44" y="84" width="52" height="34" rx="4" fill="#6496AA" />
           <rect x="104" y="78" width="46" height="40" rx="4" fill="#1C4834" />
           <rect x="158" y="88" width="40" height="30" rx="4" fill="#F1E4CA" stroke="#1C4834" strokeWidth="1.5" />

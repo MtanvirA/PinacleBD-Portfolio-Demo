@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { AmbientCursorField } from "@/components/effects/AmbientCursorField";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteConfig } from "@/lib/site-config";
@@ -54,6 +55,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <AmbientCursorField />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

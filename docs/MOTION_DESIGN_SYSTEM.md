@@ -45,31 +45,44 @@ All display and section headings scale responsively via CSS `clamp()`.
 
 ---
 
-## 5. Scroll-Linked Horizontal Section (`MarketplaceRail.tsx`)
+## 5. Scroll-Driven Stacked Marketplace Deck (`MarketplaceDeck.tsx`)
 
-- **Desktop (`lg:`):** Outer container (`h-[230vh]`) + `sticky top-20` frame. A `ResizeObserver` measures `track.scrollWidth - viewport.clientWidth` dynamically (never hardcoded pixel widths). `useScroll` + `useTransform` maps vertical scroll progress `[0.06, 0.94]` to horizontal `x` `[0, -maxOffset]` without hijacking wheel events.
-- **Mobile & Tablet (`< lg`):** Native touch-scrollable horizontal snap rail (`overflow-x-auto snap-x snap-mandatory`) with `w-[84vw] max-w-[390px]` cards and zero page-level horizontal overflow.
+- **Desktop (`lg:`):** `h-[300vh]` runway + `sticky top-20` stage with `perspective-[1400px]` and `[transform-style:preserve-3d]`.
+- All 4 marketplace cards (`01 Amazon FBA` -> `04 TikTok Shop`) sit stacked with visible offsets, layered elevation shadows, and contrasting surface/backplate tones (`--bg-main`, `#E6EFEA`, `--bg-dark`, `--bg-secondary`).
+- `useScroll` + `useTransform` sequences the active front card forward (`scale: 1.015`) then downward/backward (`y: +140`, `scale: 0.875`, `opacity: 0`) as the next card rises cleanly into foreground — zero wheel-event hijacking.
+- **Mobile & Tablet (`< lg`):** Natural vertical stack of rounded marketplace cards (`space-y-6`).
 - **Reduced Motion:** Renders a clean static 2x2 grid.
 
 ---
 
-## 6. Expandable Accordion Patterns (`CapabilitiesAccordion.tsx`, `FaqSection.tsx`)
+## 6. Eight-Branch Operations Tree (`OperationsTree.tsx`)
 
-- Single-active-panel expansion driven by `AnimatePresence` + `motion.div` (`height: 0 -> auto`, `opacity: 0 -> 1`).
-- Semantic `<button>` triggers with `aria-expanded` and `aria-controls` linked to `role="region"` panels.
-- Capabilities alternate across Cream, Forest Green (`#1C4834`), muted Sage (`#E4E7DE`), and Steel-tinted Paper (`#E3EEF1`) while maintaining high text contrast.
+- **Desktop (`lg:`):** Two-column composition with a sticky left architectural SVG tree (`PINNACLE OS` trunk + 4 left / 4 right branches) and vertically progressing right-column detail cards (`01`–`08` with `CapabilityScene` visuals).
+- **Branch Activation:** `IntersectionObserver` (`rootMargin: "-28% 0px -42% 0px"`) syncs the active branch (`#E98238`) and visited branches (`#2B8985`) to reading position; clicking or keyboard-activating any `<button aria-pressed>` branch node highlights it and scrolls the matching detail card into view.
+- **Mobile & Tablet (`< lg`):** Vertical branching timeline with left trunk, horizontal branch connectors, and all 8 descriptions + illustrations visible.
 
 ---
 
-## 7. Editorial Marquee & Hover Conventions
+## 7. Hero Pixel Dissolve (`HeroPixelDissolve.tsx`) & Ambient Cursor (`AmbientCursorField.tsx`)
+
+- **Pixel Dissolve:** Canvas 2D overlay on `/images/editorial/hero/hero-operations-centerpiece.webp` (`tileSize = 11px`, `INTERACT_RADIUS = 88px`). Processes only tiles within local pointer radius on `pointermove`, displaces tiles outward with velocity spring physics, and clears/stops `requestAnimationFrame` once settled. Disabled on `(pointer: coarse)` and `(prefers-reduced-motion: reduce)`.
+- **Ambient Cursor Constellation:** Global fixed Canvas 2D overlay (`pointer-events-none`, `aria-hidden="true"`, max `30` particles, `820ms` lifetime, thin `#6496AA` lines `<= 84px`). Spawns only over open whitespace and ignores elements matching `[data-cursor-effect="off"], a, button, input, textarea, select, img, svg, h1-h4, p, li, article, dialog, header, footer`. Stops `requestAnimationFrame` when idle; disabled on touch and reduced-motion.
+
+---
+
+## 8. Supporting Illustration Colours (`src/app/globals.css`)
+
+Used exclusively inside illustrations and contrast backplates (never as primary brand replacements):
+- `--illus-teal: #2B8985`
+- `--illus-ochre: #D7A64B`
+- `--illus-coral: #D97855`
+- `--illus-ink: #17352E`
+- `--illus-mint: #B7D9CB`
+
+---
+
+## 9. Editorial Marquee, Reduced-Motion & Mobile Adaptation Rules
 
 - **Marquee (`EditorialMarquee.tsx`):** Pure CSS `@keyframes marquee-scroll` (`38s linear infinite`) on a duplicated track; pauses on hover and stops completely under `prefers-reduced-motion: reduce`.
-- **Hover Conventions:** Compositor-only `translateY(-4px)`, subtle image `scale(1.03)`, border tone shifts, and arrow `translateX` nudges. Never hide essential information behind hover.
-
----
-
-## 8. Reduced-Motion & Mobile Adaptation Rules
-
-- Every `motion/react` primitive checks `useReducedMotion()` and renders final static states immediately with zero opacity traps.
-- Pointer-revealed hero SVG (`InteractiveHeroNetwork.tsx`) renders a static architectural composition on `(pointer: coarse)` and `(prefers-reduced-motion: reduce)`.
-- Spatial/horizontal desktop patterns adapt to native touch snap rails or clean vertical sequences below `1024px` (`360px+` safe).
+- **Reduced Motion:** Every `motion/react` primitive checks `useReducedMotion()` and renders final static states immediately with zero opacity traps.
+- **Mobile Adaptation:** Spatial/sticky desktop experiences adapt to clean vertical sequences (`360px+` safe) with zero horizontal page overflow.

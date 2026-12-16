@@ -11,10 +11,10 @@ export function PlanScaleVisual({ planId, isSelected }: PlanScaleVisualProps) {
     return (
       <svg aria-hidden="true" viewBox="0 0 220 72" fill="none" className="h-16 w-full">
         <rect width="220" height="72" rx="10" fill={boxFill} />
-        <rect x="20" y="22" width="28" height="28" rx="4" fill="#7A8768" />
-        <rect x="56" y="22" width="28" height="28" rx="4" fill="#6496AA" />
+        <rect x="20" y="22" width="28" height="28" rx="4" fill="#2B8985" />
+        <rect x="56" y="22" width="28" height="28" rx="4" fill="#D7A64B" />
         <rect x="92" y="22" width="28" height="28" rx="4" fill="#E98238" />
-        <line x1="134" y1="36" x2="196" y2="36" stroke={strokeMain} strokeOpacity="0.35" strokeDasharray="3 3" />
+        <line x1="134" y1="36" x2="196" y2="36" stroke={strokeMain} strokeOpacity="0.45" strokeDasharray="3 3" />
       </svg>
     );
   }

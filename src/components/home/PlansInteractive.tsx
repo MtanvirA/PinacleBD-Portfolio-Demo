@@ -17,7 +17,7 @@ export function PlansInteractive({ plans }: PlansInteractiveProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div>
+    <div data-cursor-effect="off">
       {/* Interactive Plan Selector Strip */}
       <div
         role="tablist"

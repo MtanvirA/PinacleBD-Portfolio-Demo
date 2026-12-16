@@ -1,6 +1,6 @@
 import { MARKETPLACES } from "@/content/home";
-import { MarketplaceRail } from "./MarketplaceRail";
+import { MarketplaceDeck } from "./MarketplaceDeck";
 
 export function MarketplaceSection() {
-  return <MarketplaceRail items={MARKETPLACES} />;
+  return <MarketplaceDeck items={MARKETPLACES} />;
 }
