@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { PlanScaleVisual } from "@/components/illustrations/PlanScaleVisuals";
 import { EASE_EDITORIAL } from "@/components/motion/motion-tokens";
 import { Button } from "@/components/ui/Button";
 import type { PlanTier } from "@/content/home";
@@ -85,9 +86,13 @@ export function PlansInteractive({ plans }: PlansInteractiveProps) {
                   {plan.target}
                 </p>
 
+                <div className="mt-5">
+                  <PlanScaleVisual planId={plan.id} isSelected={isSelected} />
+                </div>
+
                 <div
                   className={cn(
-                    "mt-6 border-y py-5",
+                    "mt-5 border-y py-5",
                     isSelected
                       ? "border-[var(--border-on-dark)]"
                       : "border-[var(--border-subtle)]",

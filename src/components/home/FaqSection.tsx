@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { FaqCompanionVisual } from "@/components/illustrations/FaqCompanionVisual";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { EASE_EDITORIAL } from "@/components/motion/motion-tokens";
@@ -34,6 +35,9 @@ export function FaqSection() {
                 ask it directly on your consultation call before you commit to
                 anything.
               </p>
+            </MotionReveal>
+            <MotionReveal direction="left" delay={0.16} className="pt-2">
+              <FaqCompanionVisual />
             </MotionReveal>
           </div>
 

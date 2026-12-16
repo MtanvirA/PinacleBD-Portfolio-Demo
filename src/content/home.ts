@@ -7,6 +7,8 @@ export interface MarketplaceItem {
   decidingFactor: string;
   whatWeRun: string;
   summary: string;
+  image: string;
+  imageAlt: string;
   href: string;
   ctaLabel: string;
 }
@@ -77,12 +79,16 @@ export const HERO_CONTENT = {
     "No obligation",
     "Store account & inventory stay in your name",
   ],
-  plateLabel: "Operating Scope",
+  plateLabel: "Operating Ecosystem",
+  heroArtwork: {
+    src: "/images/editorial/hero/hero-operations-centerpiece.webp",
+    width: 1200,
+    height: 900,
+    alt: "Illustrative isometric diagram of an integrated e-commerce marketplace store connected to inventory shelves, sorting modules, and fulfilment pathways",
+  },
   plateItems: [
-    { label: "Marketplaces Run In-House", value: "Amazon · Walmart · eBay · TikTok Shop" },
-    { label: "Daily Functions Covered", value: "8 integrated store operations" },
-    { label: "Ownership Structure", value: "Client-owned account & inventory" },
-    { label: "Fee Alignment", value: "No monthly retainer · Profit-share model" },
+    { label: "Marketplaces", value: "Amazon · Walmart · eBay · TikTok Shop" },
+    { label: "Ownership", value: "Client-owned account & inventory" },
   ],
 } as const;
 
@@ -95,6 +101,9 @@ export const MARKETPLACES: readonly MarketplaceItem[] = [
     whatWeRun: "Sourcing and buy box",
     summary:
       "Highest ceiling, most competition. Built for sustained buy-box execution and strict seller performance compliance.",
+    image: "/images/editorial/marketplaces/amazon-fba-fulfilment.webp",
+    imageAlt:
+      "Illustrative isometric warehouse shelving racks, stacked cartons, and dispatch lanes representing high-volume Amazon FBA fulfilment",
     href: "/services",
     ctaLabel: "Explore Amazon FBA",
   },
@@ -106,6 +115,9 @@ export const MARKETPLACES: readonly MarketplaceItem[] = [
     whatWeRun: "Setup and fulfilment",
     summary:
       "Fewer sellers, stricter entry. Approval takes longer, creating steadier category margins once trading begins.",
+    image: "/images/editorial/marketplaces/walmart-retail-catalogue.webp",
+    imageAlt:
+      "Illustrative isometric retail archway and curated product catalogue shelves representing Walmart marketplace entry and merchandising",
     href: "/services",
     ctaLabel: "Explore Walmart",
   },
@@ -117,6 +129,9 @@ export const MARKETPLACES: readonly MarketplaceItem[] = [
     whatWeRun: "Research and returns",
     summary:
       "Lowest entry cost, margin-led. Steady growth driven by listing precision and disciplined returns handling.",
+    image: "/images/editorial/marketplaces/ebay-listing-margin.webp",
+    imageAlt:
+      "Illustrative isometric display plinths with wrapped parcels and precision balance markers representing margin-led eBay listings",
     href: "/services",
     ctaLabel: "Explore eBay",
   },
@@ -128,6 +143,9 @@ export const MARKETPLACES: readonly MarketplaceItem[] = [
     whatWeRun: "Trends and creators",
     summary:
       "Newest channel, fastest trends. Short product cycles suited to agile sourcing and creator-led demand.",
+    image: "/images/editorial/marketplaces/tiktok-creator-commerce.webp",
+    imageAlt:
+      "Illustrative isometric creator studio display stage with signal rings and rapid dispatch parcels representing TikTok Shop discovery commerce",
     href: "/services",
     ctaLabel: "Explore TikTok Shop",
   },
@@ -327,6 +345,40 @@ export const TEAM_PREVIEW = {
       alt: "Portrait of Rakib Hasan Mun, Managing Director at Pinnacle BD",
     },
   ] satisfies readonly TeamLeaderPreview[],
+  operationsTeam: [
+    {
+      name: "Jibon",
+      role: "GM",
+      image: "/images/team-jibon-300x300.webp",
+      width: 300,
+      height: 300,
+      alt: "Portrait of Jibon, GM at Pinnacle BD",
+    },
+    {
+      name: "Rajib",
+      role: "Senior Store Manager & Trainer",
+      image: "/images/team-rajib-300x300.webp",
+      width: 300,
+      height: 300,
+      alt: "Portrait of Rajib, Senior Store Manager & Trainer at Pinnacle BD",
+    },
+    {
+      name: "Turjo",
+      role: "Development & Operations Coordinator",
+      image: "/images/team-turjo-300x300.webp",
+      width: 300,
+      height: 300,
+      alt: "Portrait of Turjo, Development & Operations Coordinator at Pinnacle BD",
+    },
+    {
+      name: "Shohag",
+      role: "Junior Store Manager",
+      image: "/images/team-shohag-300x300.webp",
+      width: 300,
+      height: 300,
+      alt: "Portrait of Shohag, Junior Store Manager at Pinnacle BD",
+    },
+  ] as const,
 } as const;
 
 export const PLANS_PREVIEW: readonly PlanTier[] = [

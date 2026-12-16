@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef, useState } from "react";
+import { ProcessScene } from "@/components/illustrations/ProcessScenes";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import type { ProcessStage } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -162,6 +163,10 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                       </span>
                     </div>
 
+                    <div className="mt-4 overflow-hidden rounded-[var(--radius-md)]">
+                      <ProcessScene index={stage.index} isActive={isActive} />
+                    </div>
+
                     <h3 className="type-subhead mt-5">{stage.title}</h3>
                     <p
                       className={cn(
@@ -231,7 +236,10 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                     {stage.ownership}
                   </span>
                 </div>
-                <h3 className="mt-2 text-base font-semibold text-[var(--text-primary)]">
+                <div className="mt-3 overflow-hidden rounded-[var(--radius-sm)]">
+                  <ProcessScene index={stage.index} isActive={false} className="h-24 w-full" />
+                </div>
+                <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)]">
                   {stage.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">

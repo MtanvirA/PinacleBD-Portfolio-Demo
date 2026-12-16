@@ -7,9 +7,9 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
-import { MarketplaceIllustration } from "@/components/illustrations/MarketplaceIllustrations";
 import { IconLink } from "@/components/ui/IconLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { MarketplaceItem } from "@/content/home";
@@ -40,7 +40,7 @@ function MarketplaceCardContent({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col justify-between rounded-[var(--radius-lg)] border p-7 transition-all duration-300 sm:p-8 motion-safe:hover:-translate-y-1",
+        "group flex h-full flex-col justify-between rounded-[var(--radius-lg)] border p-6 transition-all duration-300 sm:p-7 motion-safe:hover:-translate-y-1",
         CARD_TONES[idx],
         isActive && !isDark ? "border-[var(--color-forest)]" : "",
         isActive && isDark ? "border-[var(--color-orange)]" : "",
@@ -69,22 +69,29 @@ function MarketplaceCardContent({
           />
         </div>
 
-        <h3 className="type-subhead mt-3">{item.name}</h3>
+        <h3 className="type-subhead mt-2.5">{item.name}</h3>
 
         <div
           className={cn(
-            "mt-5 overflow-hidden rounded-[var(--radius-md)] border p-4",
+            "mt-4 overflow-hidden rounded-[var(--radius-md)] border",
             isDark
-              ? "border-[var(--border-on-dark)] bg-[var(--surface-dark-card)]"
+              ? "border-[var(--border-on-dark)] bg-[var(--bg-dark)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-secondary)]",
           )}
         >
-          <MarketplaceIllustration id={item.id} />
+          <Image
+            src={item.image}
+            alt={item.imageAlt}
+            width={960}
+            height={640}
+            sizes="(max-width: 1024px) 84vw, 480px"
+            className="aspect-[3/2] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+          />
         </div>
 
         <p
           className={cn(
-            "mt-5 text-sm leading-relaxed",
+            "mt-4 text-sm leading-relaxed",
             isDark
               ? "text-[var(--text-on-dark-muted)]"
               : "text-[var(--text-muted)]",
@@ -96,7 +103,7 @@ function MarketplaceCardContent({
 
       <div
         className={cn(
-          "mt-6 border-t pt-4",
+          "mt-5 border-t pt-4",
           isDark
             ? "border-[var(--border-on-dark)]"
             : "border-[var(--border-subtle)]",
@@ -131,7 +138,7 @@ function MarketplaceCardContent({
           </div>
         </dl>
 
-        <div className="mt-5">
+        <div className="mt-4">
           <IconLink
             href={item.href}
             label={item.ctaLabel}
@@ -218,7 +225,7 @@ export function MarketplaceRail({ items }: MarketplaceRailProps) {
     >
       {/* Desktop: Scroll-linked horizontal rail */}
       <div ref={scrollHostRef} className="relative hidden h-[230vh] lg:block">
-        <div className="sticky top-20 flex min-h-[calc(100dvh-5rem)] flex-col justify-center overflow-hidden py-10">
+        <div className="sticky top-20 flex min-h-[calc(100dvh-5rem)] flex-col justify-center overflow-hidden py-8">
           <Container>
             <div className="flex items-end justify-between gap-8">
               <SectionHeading
@@ -244,7 +251,7 @@ export function MarketplaceRail({ items }: MarketplaceRailProps) {
               </div>
             </div>
 
-            <div ref={viewportRef} className="mt-10 overflow-hidden">
+            <div ref={viewportRef} className="mt-8 overflow-hidden">
               <motion.div
                 ref={trackRef}
                 style={{ x }}

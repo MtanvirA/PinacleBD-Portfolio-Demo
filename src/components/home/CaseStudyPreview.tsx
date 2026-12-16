@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { MotionReveal } from "@/components/motion/MotionReveal";
@@ -7,11 +8,7 @@ import { IconLink } from "@/components/ui/IconLink";
 import { CASE_STUDIES_PREVIEW } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-function CaseStudyChart({
-  isPrimary,
-}: {
-  isPrimary: boolean;
-}) {
+function CaseStudyChart({ isPrimary }: { isPrimary: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -113,7 +110,7 @@ export function CaseStudyPreview() {
               >
                 <article
                   className={cn(
-                    "flex h-full flex-col justify-between rounded-[var(--radius-lg)] border p-7 transition-transform duration-300 sm:p-9 motion-safe:hover:-translate-y-1",
+                    "group flex h-full flex-col justify-between rounded-[var(--radius-lg)] border p-7 transition-transform duration-300 sm:p-9 motion-safe:hover:-translate-y-1",
                     isPrimary
                       ? "border-[var(--color-forest)] bg-[var(--bg-dark)] text-[var(--text-on-dark)]"
                       : "border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)]",
@@ -149,6 +146,19 @@ export function CaseStudyPreview() {
                         {study.timeframe}
                       </span>
                     </div>
+
+                    {isPrimary ? (
+                      <div className="mt-6 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-on-dark)] bg-[var(--bg-dark)]">
+                        <Image
+                          src="/images/editorial/case-studies/amazon-scale-operations.webp"
+                          alt="Illustrative isometric multi-tier warehouse pallets and logistics lanes showing progressive operational scale"
+                          width={960}
+                          height={640}
+                          sizes="(max-width: 1024px) 100vw, 55vw"
+                          className="aspect-[16/9] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    ) : null}
 
                     <div className="mt-6 grid items-end gap-6 sm:grid-cols-12">
                       <div className="sm:col-span-6">

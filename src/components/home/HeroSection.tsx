@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { Container } from "@/components/layout/Container";
 import { MotionReveal } from "@/components/motion/MotionReveal";
@@ -16,13 +17,13 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-main)] py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-main)] py-14 sm:py-20 lg:py-24"
     >
       <InteractiveHeroNetwork containerRef={sectionRef} />
 
       <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="space-y-7 lg:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-6 lg:col-span-6">
             <MotionReveal direction="down" delay={0.04}>
               <Eyebrow index="01" label={HERO_CONTENT.eyebrow} />
             </MotionReveal>
@@ -30,17 +31,17 @@ export function HeroSection() {
             <TextReveal
               as="h1"
               lines={["Own the business.", "We run the operation."]}
-              className="type-display max-w-2xl text-[var(--text-primary)]"
+              className="type-display max-w-xl text-[var(--text-primary)]"
               delay={0.08}
             />
 
             <MotionReveal direction="up" delay={0.2}>
-              <p className="type-body max-w-xl text-[var(--text-muted)]">
+              <p className="type-body max-w-lg text-[var(--text-muted)]">
                 {HERO_CONTENT.subheadline}
               </p>
             </MotionReveal>
 
-            <MotionReveal direction="up" delay={0.28}>
+            <MotionReveal direction="up" delay={0.26}>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Button
                   href={HERO_CONTENT.primaryCta.href}
@@ -60,8 +61,8 @@ export function HeroSection() {
               </div>
             </MotionReveal>
 
-            <MotionReveal direction="up" delay={0.34}>
-              <ul className="flex flex-wrap gap-2.5 border-t border-[var(--border-subtle)] pt-5">
+            <MotionReveal direction="up" delay={0.32}>
+              <ul className="flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-5">
                 {HERO_CONTENT.trustPoints.map((point) => (
                   <li
                     key={point}
@@ -78,29 +79,38 @@ export function HeroSection() {
             </MotionReveal>
           </div>
 
-          <div className="lg:col-span-5">
-            <ParallaxLayer offsetY={14}>
-              <MotionReveal direction="right" delay={0.18} clip>
-                <div className="rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+          <div className="lg:col-span-6">
+            <ParallaxLayer offsetY={16}>
+              <MotionReveal direction="right" delay={0.14} clip>
+                <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-4 sm:p-5">
+                  <div className="flex items-center justify-between px-1 pb-3">
                     <span className="type-label text-[var(--color-forest)]">
                       {HERO_CONTENT.plateLabel}
                     </span>
                     <span className="hidden rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] sm:inline-block">
-                      Hover canvas
+                      Hover canvas to reveal network
                     </span>
                   </div>
 
-                  <dl className="mt-5 divide-y divide-[var(--border-subtle)]">
+                  <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+                    <Image
+                      src={HERO_CONTENT.heroArtwork.src}
+                      alt={HERO_CONTENT.heroArtwork.alt}
+                      width={HERO_CONTENT.heroArtwork.width}
+                      height={HERO_CONTENT.heroArtwork.height}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:hover:scale-[1.02]"
+                    />
+                  </div>
+
+                  <dl className="mt-4 grid gap-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-2">
                     {HERO_CONTENT.plateItems.map((item) => (
-                      <div
-                        key={item.label}
-                        className="py-3.5 first:pt-0 last:pb-0"
-                      >
+                      <div key={item.label}>
                         <dt className="type-label text-[var(--color-steel)]">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+                        <dd className="mt-1 text-xs font-medium text-[var(--text-primary)] sm:text-sm">
                           {item.value}
                         </dd>
                       </div>

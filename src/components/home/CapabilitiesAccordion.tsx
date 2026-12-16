@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { CapabilityIcon } from "@/components/illustrations/CapabilityIcons";
+import { CapabilityScene } from "@/components/illustrations/CapabilityScenes";
 import { EASE_EDITORIAL } from "@/components/motion/motion-tokens";
 import type { CapabilityItem } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -116,10 +116,10 @@ export function CapabilitiesAccordion({
                         : "border-[var(--border-subtle)]",
                     )}
                   >
-                    <div className="md:col-span-8">
+                    <div className="md:col-span-7">
                       <p
                         className={cn(
-                          "type-body max-w-2xl",
+                          "type-body max-w-xl",
                           isDarkSurface
                             ? "text-[var(--text-on-dark)]"
                             : "text-[var(--text-primary)]",
@@ -139,16 +139,16 @@ export function CapabilitiesAccordion({
                       </p>
                     </div>
 
-                    <div className="flex justify-start md:col-span-4 md:justify-end">
+                    <div className="md:col-span-5">
                       <div
                         className={cn(
-                          "inline-flex h-20 w-24 items-center justify-center rounded-[var(--radius-md)] border",
+                          "overflow-hidden rounded-[var(--radius-md)] border p-3",
                           isDarkSurface
-                            ? "border-[var(--border-on-dark)] bg-[var(--surface-dark-card)] text-[var(--color-orange)]"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--color-forest)]",
+                            ? "border-[var(--border-on-dark)] bg-[var(--surface-dark-card)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-main)]",
                         )}
                       >
-                        <CapabilityIcon id={cap.id} className="h-9 w-9" />
+                        <CapabilityScene id={cap.id} className="h-40 w-full" />
                       </div>
                     </div>
                   </div>

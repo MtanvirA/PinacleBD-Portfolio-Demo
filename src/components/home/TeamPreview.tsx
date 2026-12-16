@@ -35,11 +35,7 @@ export function TeamPreview() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="relative lg:col-span-7">
             <div className="grid gap-6 sm:grid-cols-12 sm:items-end">
-              <MotionReveal
-                direction="left"
-                clip
-                className="sm:col-span-5"
-              >
+              <MotionReveal direction="left" clip className="sm:col-span-5">
                 <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-3">
                   <div className="overflow-hidden rounded-[var(--radius-md)]">
                     <Image
@@ -125,6 +121,43 @@ export function TeamPreview() {
             ))}
           </div>
         </div>
+
+        {/* Verified Operations Team Strip (Using remaining supplied portraits) */}
+        <MotionReveal direction="up" delay={0.12}>
+          <div className="mt-10 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+              <p className="type-label text-[var(--color-forest)]">
+                Operations Specialists
+              </p>
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                Daily store execution &amp; quality control
+              </span>
+            </div>
+
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {TEAM_PREVIEW.operationsTeam.map((member) => (
+                <div key={member.name} className="flex items-center gap-3.5">
+                  <Image
+                    src={member.image}
+                    alt={member.alt}
+                    width={member.width}
+                    height={member.height}
+                    sizes="56px"
+                    className="h-14 w-14 shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                      {member.name}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-snug text-[var(--text-muted)]">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </MotionReveal>
       </Container>
     </Section>
   );
