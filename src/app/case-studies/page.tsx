@@ -1,18 +1,40 @@
 import type { Metadata } from "next";
-import { PageShellPlaceholder } from "@/components/layout/PageShellPlaceholder";
+import {
+  CaseStudyComparison,
+  CaseStudiesHero,
+  FeaturedCaseStudy,
+  SecondaryCaseStudy,
+} from "@/components/case-studies/CaseStudiesSections";
+import { PageClosingCTA } from "@/components/pages/PageClosingCTA";
+import { CASE_STUDIES } from "@/content/case-studies";
 
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Reported Amazon FBA partner case studies and illustrative marketplace store reporting.",
+    "Documented Amazon FBA partner operating records from Pinnacle BD, including initial capital, progressive deployment, timeframes, and reported sales.",
+  openGraph: {
+    title: "Case Studies | Pinnacle BD",
+    description:
+      "Documented Amazon FBA partner operating records from Pinnacle BD.",
+  },
 };
 
 export default function CaseStudiesPage() {
   return (
-    <PageShellPlaceholder
-      eyebrow="Case Studies"
-      title="Partner stories and store reporting."
-      summary="Documented Amazon FBA partner journeys and transparent reporting breakdowns."
-    />
+    <>
+      <CaseStudiesHero />
+      <FeaturedCaseStudy study={CASE_STUDIES[0]} />
+      <SecondaryCaseStudy study={CASE_STUDIES[1]} />
+      <CaseStudyComparison />
+      <PageClosingCTA
+        eyebrow="Review Your Fit"
+        headlineLines={[
+          "Bring your capital and timeline",
+          "to a thirty-minute call.",
+        ]}
+        description="We walk through real store reporting structure, capital requirements, and realistic trading timelines before you commit."
+        secondaryCta={{ label: "Explore Services", href: "/services" }}
+      />
+    </>
   );
 }
