@@ -47,7 +47,7 @@ export function ProcessHero() {
                     href={`#stage-${stage.index}`}
                     className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-xs transition-colors hover:border-[var(--color-forest)]"
                   >
-                    <span className="block font-mono text-[11px] text-[var(--color-orange)]">
+                    <span className="block font-mono text-[11px] text-[var(--text-accent)]">
                       {stage.index}
                     </span>
                     <span className="mt-0.5 block font-medium text-[var(--text-primary)]">
@@ -75,7 +75,7 @@ export function ProcessHero() {
               <MotionReveal direction="right" clip>
                 <div className="rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-4 text-[var(--color-cream)] sm:p-5">
                   <div className="flex items-center justify-between px-1 pb-3">
-                    <span className="type-label text-[var(--color-orange)]">
+                    <span className="type-label text-[var(--text-on-dark-accent)]">
                       4-Stage Build Sequence
                     </span>
                     <span className="font-mono text-[11px] text-[var(--illus-mint)]">

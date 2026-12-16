@@ -49,7 +49,7 @@ export function FaqAccordion({
               className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
             >
               <div className="flex items-center gap-4">
-                <span className="font-mono text-xs text-[var(--color-orange)]">
+                <span className="font-mono text-xs text-[var(--text-accent)]">
                   0{idx + 1}
                 </span>
                 <span
@@ -65,7 +65,7 @@ export function FaqAccordion({
                 className={cn(
                   "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-sm transition-transform duration-200",
                   isOpen
-                    ? "rotate-45 border-[var(--color-orange)] text-[var(--color-orange)]"
+                    ? "rotate-45 border-[var(--color-orange)] text-[var(--text-accent)]"
                     : "border-[var(--border-subtle)] text-[var(--color-forest)]",
                 )}
               >
@@ -97,7 +97,7 @@ export function FaqAccordion({
                       <div>
                         <Link
                           href={item.relatedLink.href}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                         >
                           <span>{item.relatedLink.label}</span>
                           <span aria-hidden="true">-&gt;</span>

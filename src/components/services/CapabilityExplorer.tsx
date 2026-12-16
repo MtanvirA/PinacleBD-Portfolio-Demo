@@ -79,7 +79,7 @@ export function CapabilityExplorer({ capabilities }: CapabilityExplorerProps) {
                     : "border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)]",
                 )}
               >
-                <span className="mr-1.5 font-mono text-[11px] text-[var(--color-orange)]">
+                <span className="mr-1.5 font-mono text-[11px] text-[var(--text-accent)]">
                   {cap.index}
                 </span>
                 {cap.shortLabel}
@@ -96,7 +96,7 @@ export function CapabilityExplorer({ capabilities }: CapabilityExplorerProps) {
           <aside className="sticky top-24 hidden lg:col-span-4 lg:block">
             <div className="rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-5 text-[var(--color-cream)]">
               <div className="flex items-center justify-between border-b border-[var(--border-on-dark)] pb-3">
-                <span className="type-label text-[var(--color-orange)]">
+                <span className="type-label text-[var(--text-on-dark-accent)]">
                   Operations Index
                 </span>
                 <span className="font-mono text-xs text-[var(--illus-mint)]">
@@ -125,7 +125,7 @@ export function CapabilityExplorer({ capabilities }: CapabilityExplorerProps) {
                           className={cn(
                             "font-mono text-xs",
                             isActive
-                              ? "text-[var(--color-orange)]"
+                              ? "text-[var(--text-on-dark-accent)]"
                               : "text-[var(--illus-mint)]",
                           )}
                         >
@@ -173,7 +173,7 @@ export function CapabilityExplorer({ capabilities }: CapabilityExplorerProps) {
                         className={cn(
                           "inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-xs font-semibold",
                           isActive
-                            ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--color-orange)]"
+                            ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--text-on-dark-accent)]"
                             : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--color-forest)]",
                         )}
                       >
@@ -184,7 +184,7 @@ export function CapabilityExplorer({ capabilities }: CapabilityExplorerProps) {
                           "type-label",
                           isActive
                             ? "text-[var(--illus-mint)]"
-                            : "text-[var(--color-steel)]",
+                            : "text-[var(--text-steel)]",
                         )}
                       >
                         {cap.focusLabel}

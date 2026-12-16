@@ -85,7 +85,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
         <div className="sticky top-24 lg:col-span-5">
           <div className="rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-5 text-[var(--color-cream)]">
             <div className="flex items-center justify-between border-b border-[var(--border-on-dark)] pb-3">
-              <span className="type-label text-[var(--color-orange)]">
+              <span className="type-label text-[var(--text-on-dark-accent)]">
                 Pinnacle Operations Tree
               </span>
               <span className="font-mono text-xs text-[var(--illus-mint)]">
@@ -202,7 +202,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
                         className={cn(
                           "font-mono text-[10px]",
                           isActive
-                            ? "text-[var(--color-orange)]"
+                            ? "text-[var(--text-on-dark-accent)]"
                             : "text-[var(--illus-mint)]",
                         )}
                       >
@@ -243,7 +243,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
                         className={cn(
                           "inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-xs font-semibold",
                           isActive
-                            ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--color-orange)]"
+                            ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--text-on-dark-accent)]"
                             : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--color-forest)]",
                         )}
                       >
@@ -254,7 +254,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
                           "type-label",
                           isActive
                             ? "text-[var(--illus-mint)]"
-                            : "text-[var(--color-steel)]",
+                            : "text-[var(--text-steel)]",
                         )}
                       >
                         {cap.metricHint}
@@ -331,7 +331,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-semibold text-[var(--color-orange)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--text-on-dark-accent)]">
                       {cap.index}
                     </span>
                     <h3 className="text-base font-semibold">{cap.name}</h3>
@@ -340,7 +340,7 @@ export function OperationsTree({ capabilities }: OperationsTreeProps) {
                     className={cn(
                       "inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border",
                       isActive
-                        ? "border-[var(--border-on-dark)] text-[var(--color-orange)]"
+                        ? "border-[var(--border-on-dark)] text-[var(--text-on-dark-accent)]"
                         : "border-[var(--border-subtle)] text-[var(--color-forest)]",
                     )}
                   >

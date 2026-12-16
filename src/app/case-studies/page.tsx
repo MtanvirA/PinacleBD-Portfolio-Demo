@@ -12,10 +12,14 @@ export const metadata: Metadata = {
   title: "Case Studies",
   description:
     "Documented Amazon FBA partner operating records from Pinnacle BD, including initial capital, progressive deployment, timeframes, and reported sales.",
+  alternates: {
+    canonical: "/case-studies",
+  },
   openGraph: {
     title: "Case Studies | Pinnacle BD",
     description:
       "Documented Amazon FBA partner operating records from Pinnacle BD.",
+    url: "/case-studies",
   },
 };
 

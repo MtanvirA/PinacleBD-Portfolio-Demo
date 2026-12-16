@@ -9,10 +9,14 @@ export const metadata: Metadata = {
   title: "Process",
   description:
     "How Pinnacle BD builds, launches, and operates marketplace stores across four stages: Discovery, Store Setup, Research & Operations, and Optimisation & Growth.",
+  alternates: {
+    canonical: "/process",
+  },
   openGraph: {
     title: "Process | Pinnacle BD",
     description:
       "How Pinnacle BD builds, launches, and operates marketplace stores across four stages.",
+    url: "/process",
   },
 };
 

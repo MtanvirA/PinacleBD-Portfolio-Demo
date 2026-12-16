@@ -29,7 +29,7 @@ export function SiteFooter() {
 
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h2 className="type-label text-[var(--color-orange)]">
+              <h2 className="type-label text-[var(--text-on-dark-accent)]">
                 Marketplaces
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-on-dark-muted)]">
@@ -47,7 +47,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="type-label text-[var(--color-orange)]">
+              <h2 className="type-label text-[var(--text-on-dark-accent)]">
                 Company
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-on-dark-muted)]">
@@ -65,7 +65,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="type-label text-[var(--color-orange)]">
+              <h2 className="type-label text-[var(--text-on-dark-accent)]">
                 Contact
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-on-dark-muted)]">

@@ -54,7 +54,7 @@ export function ContactHero() {
                 </Button>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex min-h-12 items-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 py-3 text-sm font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-forest)] hover:text-[var(--color-orange)]"
+                  className="inline-flex min-h-12 items-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 py-3 text-sm font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-forest)] hover:text-[var(--text-accent)]"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -74,7 +74,7 @@ export function ContactHero() {
               className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--bg-dark)] p-6 text-[var(--text-on-dark)] sm:p-8"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-on-dark)] pb-4">
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-orange)]">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-on-dark-accent)]">
                   Consultation Bridge
                 </span>
                 <span className="font-mono text-xs text-[var(--text-on-dark-muted)]">

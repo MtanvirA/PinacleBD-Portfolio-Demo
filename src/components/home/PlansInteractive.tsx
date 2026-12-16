@@ -41,7 +41,14 @@ export function PlansInteractive({ plans }: PlansInteractiveProps) {
               )}
             >
               <span>{plan.name}</span>
-              <span className="ml-2 font-mono text-[11px] text-[var(--color-orange)]">
+              <span
+                className={cn(
+                  "ml-2 font-mono text-[11px]",
+                  isSelected
+                    ? "text-[var(--text-on-dark-accent)]"
+                    : "text-[var(--text-accent)]",
+                )}
+              >
                 {plan.productInvestment}
               </span>
             </button>
@@ -69,7 +76,7 @@ export function PlansInteractive({ plans }: PlansInteractiveProps) {
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="type-subhead">{plan.name}</h3>
                   {isSelected ? (
-                    <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-0.5 text-[var(--color-orange)]">
+                    <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-0.5 text-[var(--text-on-dark-accent)]">
                       Selected
                     </span>
                   ) : null}
@@ -102,8 +109,8 @@ export function PlansInteractive({ plans }: PlansInteractiveProps) {
                     className={cn(
                       "type-label",
                       isSelected
-                        ? "text-[var(--color-orange)]"
-                        : "text-[var(--color-steel)]",
+                        ? "text-[var(--text-on-dark-accent)]"
+                        : "text-[var(--text-steel)]",
                     )}
                   >
                     Product Investment (Inventory Capital)

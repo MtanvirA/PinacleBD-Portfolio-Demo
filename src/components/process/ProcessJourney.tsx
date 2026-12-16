@@ -79,7 +79,7 @@ export function ProcessJourney({ stages }: ProcessJourneyProps) {
           <div className="sticky top-20 z-20 mb-10 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="type-label text-[var(--color-orange)]">
+                <span className="type-label text-[var(--text-accent)]">
                   Active Stage
                 </span>
                 <span className="font-mono text-xs font-semibold text-[var(--color-forest)]">
@@ -164,7 +164,7 @@ export function ProcessJourney({ stages }: ProcessJourneyProps) {
                           className={cn(
                             "inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-xs font-semibold",
                             isActive
-                              ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--color-orange)]"
+                              ? "border-[var(--color-orange)] bg-[var(--illus-ink)] text-[var(--text-on-dark-accent)]"
                               : "border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--color-forest)]",
                           )}
                         >
@@ -174,10 +174,12 @@ export function ProcessJourney({ stages }: ProcessJourneyProps) {
                           className={cn(
                             "type-label rounded-[var(--radius-pill)] border px-3 py-1",
                             stage.ownership === "YOU + US"
-                              ? "border-[var(--color-orange)] text-[var(--color-orange)]"
+                              ? isActive
+                                ? "border-[var(--color-orange)] text-[var(--text-on-dark-accent)]"
+                                : "border-[var(--color-orange)] text-[var(--text-accent)]"
                               : isActive
                                 ? "border-[var(--border-on-dark)] text-[var(--illus-mint)]"
-                                : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                                : "border-[var(--border-subtle)] text-[var(--text-steel)]",
                           )}
                         >
                           {stage.ownership}
@@ -222,7 +224,7 @@ export function ProcessJourney({ stages }: ProcessJourneyProps) {
                           "border-t pt-4 font-mono text-xs",
                           isActive
                             ? "border-[var(--border-on-dark)] text-[var(--illus-mint)]"
-                            : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                            : "border-[var(--border-subtle)] text-[var(--text-steel)]",
                         )}
                       >
                         Deliverable: {stage.deliverable}

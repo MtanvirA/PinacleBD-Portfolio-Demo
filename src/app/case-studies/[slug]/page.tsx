@@ -12,6 +12,8 @@ import { IconLink } from "@/components/ui/IconLink";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/content/case-studies";
 import { siteConfig } from "@/lib/site-config";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CASE_STUDIES.map((study) => ({ slug: study.slug }));
 }
@@ -110,7 +112,7 @@ export default async function CaseStudyDetailPage({
                     <p className="type-stat text-3xl text-[var(--color-cream)]">
                       {study.reportedSalesDisplay}
                     </p>
-                    <p className="type-label mt-1 text-[var(--color-orange)]">
+                    <p className="type-label mt-1 text-[var(--text-on-dark-accent)]">
                       Reported sales (not profit)
                     </p>
                   </div>
@@ -129,7 +131,7 @@ export default async function CaseStudyDetailPage({
         <Container>
           <div data-cursor-effect="off" className="space-y-8">
             <div>
-              <p className="type-label text-[var(--color-orange)]">
+              <p className="type-label text-[var(--text-accent)]">
                 Results at a Glance
               </p>
               <h2 className="type-section mt-2 text-[var(--text-primary)]">
@@ -139,7 +141,7 @@ export default async function CaseStudyDetailPage({
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-5">
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Initial Capital
                 </p>
                 <p className="type-stat mt-2 text-2xl text-[var(--color-forest)]">
@@ -147,7 +149,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-5">
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Cumulative Capital Deployed
                 </p>
                 <p className="type-stat mt-2 text-2xl text-[var(--color-forest)]">
@@ -155,7 +157,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div className="rounded-[var(--radius-md)] border border-[var(--color-forest)] bg-[var(--bg-dark)] p-5 text-[var(--text-on-dark)]">
-                <p className="type-label text-[var(--color-orange)]">
+                <p className="type-label text-[var(--text-on-dark-accent)]">
                   Reported Amazon Sales
                 </p>
                 <p className="type-stat mt-2 text-2xl text-[var(--color-cream)]">
@@ -163,7 +165,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-5">
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Operating Period
                 </p>
                 <p className="mt-2 font-mono text-lg font-semibold text-[var(--text-primary)]">
@@ -174,7 +176,7 @@ export default async function CaseStudyDetailPage({
 
             <div className="grid gap-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6 sm:grid-cols-3">
               <div>
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Stated Net Margin (Source)
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
@@ -182,7 +184,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div>
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Estimated Net Profit (Source)
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
@@ -190,7 +192,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div>
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Cumulative ROI on Deployed Capital
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
@@ -223,7 +225,7 @@ export default async function CaseStudyDetailPage({
             ))}
 
             <div className="rounded-[var(--radius-lg)] border border-[var(--color-orange)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-              <p className="type-label text-[var(--color-orange)]">
+              <p className="type-label text-[var(--text-accent)]">
                 Important Qualifications
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-primary)]">
@@ -233,12 +235,12 @@ export default async function CaseStudyDetailPage({
 
             {otherStudy ? (
               <div className="border-t border-[var(--border-subtle)] pt-8">
-                <p className="type-label text-[var(--color-steel)]">
+                <p className="type-label text-[var(--text-steel)]">
                   Next Partner Record
                 </p>
                 <div className="mt-4 flex flex-col justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-mono text-xs text-[var(--color-orange)]">
+                    <p className="font-mono text-xs text-[var(--text-accent)]">
                       {otherStudy.reportedSalesDisplay} Reported Sales ·{" "}
                       {otherStudy.timeframe}
                     </p>

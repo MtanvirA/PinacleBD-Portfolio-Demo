@@ -37,7 +37,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   "secondary-on-dark":
     "bg-transparent text-[var(--color-cream)] border border-[var(--border-on-dark)] hover:border-[var(--color-cream)] hover:bg-[var(--color-cream)] hover:text-[var(--color-forest)]",
   text:
-    "bg-transparent text-[var(--color-forest)] border border-transparent px-0 hover:text-[var(--color-orange)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--color-orange)]",
+    "bg-transparent text-[var(--color-forest)] border border-transparent px-0 hover:text-[var(--text-accent)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--color-orange)]",
   "on-dark":
     "bg-[var(--color-orange)] text-[#16201B] border border-[var(--color-orange)] hover:bg-[#d9742b] hover:border-[#d9742b] active:bg-[#c56622]",
 };

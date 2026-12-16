@@ -16,6 +16,8 @@ import {
 } from "@/content/articles";
 import { siteConfig } from "@/lib/site-config";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
 }
@@ -167,7 +169,7 @@ export default async function BlogArticlePage({
                     href={`/blog/${prevArticle.slug}`}
                     className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5 transition-colors hover:border-[var(--color-forest)]"
                   >
-                    <span className="type-label text-[var(--color-steel)]">
+                    <span className="type-label text-[var(--text-steel)]">
                       ← Previous Article
                     </span>
                     <span className="mt-2 block text-sm font-semibold text-[var(--text-primary)]">
@@ -183,7 +185,7 @@ export default async function BlogArticlePage({
                     href={`/blog/${nextArticle.slug}`}
                     className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5 text-right transition-colors hover:border-[var(--color-forest)]"
                   >
-                    <span className="type-label text-[var(--color-steel)]">
+                    <span className="type-label text-[var(--text-steel)]">
                       Next Article →
                     </span>
                     <span className="mt-2 block text-sm font-semibold text-[var(--text-primary)]">
@@ -202,7 +204,7 @@ export default async function BlogArticlePage({
         <Container>
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="type-label text-[var(--color-orange)]">
+              <p className="type-label text-[var(--text-accent)]">
                 More Reading
               </p>
               <h2 className="type-section mt-2 text-[var(--text-primary)]">
@@ -222,7 +224,7 @@ export default async function BlogArticlePage({
                 className="flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6"
               >
                 <div>
-                  <span className="type-label text-[var(--color-orange)]">
+                  <span className="type-label text-[var(--text-accent)]">
                     {rel.category} · {rel.publishedAt}
                   </span>
                   <h3 className="type-subhead mt-2 text-[var(--text-primary)]">

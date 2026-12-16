@@ -31,7 +31,7 @@ export function PlansPreview() {
 
           <MotionReveal direction="right" delay={0.14} className="lg:col-span-4">
             <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-5">
-              <p className="type-label text-[var(--color-orange)]">
+              <p className="type-label text-[var(--text-accent)]">
                 Fee Transparency
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">

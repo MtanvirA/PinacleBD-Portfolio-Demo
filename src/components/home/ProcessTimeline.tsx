@@ -92,7 +92,7 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
       {/* Desktop: Scroll-connected progress bar + large rounded alternating panels */}
       <div className="hidden lg:block">
         <div className="mb-8 flex items-center gap-4">
-          <span className="type-label shrink-0 text-[var(--color-steel)]">
+          <span className="type-label shrink-0 text-[var(--text-steel)]">
             Stage Progression
           </span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-[var(--radius-pill)] bg-[var(--border-subtle)]">
@@ -143,7 +143,7 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                         className={cn(
                           "inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-xs font-semibold",
                           isActive
-                            ? "border-[var(--color-orange)] bg-[var(--surface-dark-card)] text-[var(--color-orange)]"
+                            ? "border-[var(--color-orange)] bg-[var(--surface-dark-card)] text-[var(--text-on-dark-accent)]"
                             : "border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--color-forest)]",
                         )}
                       >
@@ -153,10 +153,12 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                         className={cn(
                           "type-label rounded-[var(--radius-pill)] border px-3 py-1",
                           stage.ownership === "YOU + US"
-                            ? "border-[var(--color-orange)] text-[var(--color-orange)]"
+                            ? isActive
+                              ? "border-[var(--color-orange)] text-[var(--text-on-dark-accent)]"
+                              : "border-[var(--color-orange)] text-[var(--text-accent)]"
                             : isActive
                               ? "border-[var(--border-on-dark)] text-[var(--text-on-dark-muted)]"
-                              : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                              : "border-[var(--border-subtle)] text-[var(--text-steel)]",
                         )}
                       >
                         {stage.ownership}
@@ -185,7 +187,7 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                       "mt-5 border-t pt-3 font-mono text-xs",
                       isActive
                         ? "border-[var(--border-on-dark)] text-[var(--color-cream)]"
-                        : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                        : "border-[var(--border-subtle)] text-[var(--text-steel)]",
                     )}
                   >
                     Output: {stage.deliverable}
@@ -199,7 +201,7 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
         {/* Synchronized Active Stage Summary Strip */}
         <div className="mt-8 grid items-center gap-6 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-6 sm:grid-cols-12">
           <div className="sm:col-span-7">
-            <p className="type-label text-[var(--color-orange)]">
+            <p className="type-label text-[var(--text-accent)]">
               Stage {current.index} · {current.ownership}
             </p>
             <h3 className="type-subhead mt-2 text-[var(--text-primary)]">
@@ -232,7 +234,7 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
                   <span className="font-mono text-xs font-semibold text-[var(--color-forest)]">
                     STAGE {stage.index}
                   </span>
-                  <span className="type-label text-[var(--color-orange)]">
+                  <span className="type-label text-[var(--text-accent)]">
                     {stage.ownership}
                   </span>
                 </div>

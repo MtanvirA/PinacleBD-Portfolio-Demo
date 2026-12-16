@@ -13,10 +13,14 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Meet Pinnacle BD's leadership and operations specialists managing Amazon, Walmart, eBay, and TikTok Shop stores in-house.",
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
     title: "About | Pinnacle BD",
     description:
       "Meet Pinnacle BD's leadership and operations specialists managing Amazon, Walmart, eBay, and TikTok Shop stores in-house.",
+    url: "/about",
   },
 };
 

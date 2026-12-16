@@ -59,7 +59,7 @@ export default function ContactPage() {
                 data-cursor-effect="off"
                 className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6 sm:p-8"
               >
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-orange)]">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-accent)]">
                   Verified Contact Channels
                 </p>
                 <h3
@@ -80,7 +80,7 @@ export default function ContactPage() {
                     <dd className="mt-1">
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-base font-semibold text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                        className="text-base font-semibold text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -94,7 +94,7 @@ export default function ContactPage() {
                     <dd className="mt-1">
                       <a
                         href={siteConfig.contact.usPhoneHref}
-                        className="font-mono text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                        className="font-mono text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                       >
                         {siteConfig.contact.usPhone}
                       </a>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     <dd className="mt-1 flex flex-wrap items-center gap-3">
                       <a
                         href={siteConfig.contact.bdPhoneHref}
-                        className="font-mono text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                        className="font-mono text-sm font-medium text-[var(--color-forest)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                       >
                         {siteConfig.contact.bdPhone}
                       </a>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                 <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
                   {CONSULTATION_EXPECTATIONS.map((item, idx) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-0.5 font-mono text-xs text-[var(--color-orange)]">
+                      <span className="mt-0.5 font-mono text-xs text-[var(--text-accent)]">
                         0{idx + 1}
                       </span>
                       <span>{item}</span>
@@ -146,13 +146,13 @@ export default function ContactPage() {
                 <div className="mt-6 flex flex-wrap gap-4 border-t border-[var(--border-subtle)] pt-4 text-sm font-medium">
                   <Link
                     href="/services"
-                    className="text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--color-orange)]"
+                    className="text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-accent)]"
                   >
                     Review Services -&gt;
                   </Link>
                   <Link
                     href="/case-studies"
-                    className="text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--color-orange)]"
+                    className="text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-accent)]"
                   >
                     View Case Studies -&gt;
                   </Link>

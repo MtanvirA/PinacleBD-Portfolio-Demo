@@ -83,8 +83,8 @@ function MarketplaceCardBody({
               className={cn(
                 "type-label",
                 style.isDark
-                  ? "text-[var(--color-orange)]"
-                  : "text-[var(--illus-teal)]",
+                  ? "text-[var(--text-on-dark-accent)]"
+                  : "text-[var(--text-steel)]",
               )}
             >
               0{idx + 1} · {item.suitedTo}
@@ -308,7 +308,7 @@ export function MarketplaceDeck({ items }: MarketplaceDeckProps) {
 
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="type-label text-[var(--color-steel)]">
+                    <span className="type-label text-[var(--text-steel)]">
                       Active Marketplace
                     </span>
                     <span className="font-mono font-semibold text-[var(--color-forest)]">
@@ -336,7 +336,7 @@ export function MarketplaceDeck({ items }: MarketplaceDeckProps) {
                             : "border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--text-muted)]",
                         )}
                       >
-                        <span className="font-mono text-[11px] text-[var(--color-orange)]">
+                        <span className="font-mono text-[11px] text-[var(--text-accent)]">
                           0{idx + 1}
                         </span>
                         <span>{item.name}</span>

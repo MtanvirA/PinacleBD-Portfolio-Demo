@@ -28,7 +28,7 @@ export function PageShellPlaceholder({
           />
 
           <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
-            <p className="type-label text-[var(--color-steel)]">
+            <p className="type-label text-[var(--text-steel)]">
               Status: Under Development
             </p>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">

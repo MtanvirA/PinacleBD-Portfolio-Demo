@@ -70,7 +70,7 @@ export function AboutHero() {
               <MotionReveal direction="right" clip>
                 <div className="rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-4 text-[var(--color-cream)] sm:p-5">
                   <div className="flex items-center justify-between px-1 pb-3">
-                    <span className="type-label text-[var(--color-orange)]">
+                    <span className="type-label text-[var(--text-on-dark-accent)]">
                       In-House Operations
                     </span>
                     <span className="font-mono text-[11px] text-[var(--illus-mint)]">
@@ -126,10 +126,10 @@ export function CompanyStorySection() {
               >
                 <article className="grid gap-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6 sm:grid-cols-12 sm:p-8">
                   <div className="sm:col-span-4">
-                    <span className="font-mono text-xs font-semibold text-[var(--color-orange)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--text-accent)]">
                       {beat.index}
                     </span>
-                    <p className="type-label mt-1 text-[var(--color-steel)]">
+                    <p className="type-label mt-1 text-[var(--text-steel)]">
                       {beat.eyebrow}
                     </p>
                   </div>
@@ -213,7 +213,7 @@ export function CoreCommitmentsSection() {
                 <MotionReveal key={val.index} direction="left" delay={idx * 0.06}>
                   <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5 sm:p-6">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-[var(--color-orange)]">
+                      <span className="font-mono text-xs font-semibold text-[var(--text-accent)]">
                         {val.index}
                       </span>
                       <h3 className="text-lg font-semibold text-[var(--text-primary)]">
@@ -239,21 +239,23 @@ export function CoreCommitmentsSection() {
 
             <ol className="mt-8 divide-y divide-[var(--border-subtle)] rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-main)]">
               {CLIENT_PROMISES.map((promise, idx) => (
-                <MotionReveal key={promise.index} direction="right" delay={idx * 0.05}>
-                  <li className="flex gap-4 p-5 sm:p-6">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-forest)] font-mono text-xs font-semibold text-[var(--color-orange)]">
-                      {promise.index}
-                    </span>
-                    <div>
-                      <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                        {promise.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {promise.description}
-                      </p>
+                <li key={promise.index}>
+                  <MotionReveal direction="right" delay={idx * 0.05}>
+                    <div className="flex gap-4 p-5 sm:p-6">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-forest)] font-mono text-xs font-semibold text-[var(--text-on-dark-accent)]">
+                        {promise.index}
+                      </span>
+                      <div>
+                        <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                          {promise.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                          {promise.description}
+                        </p>
+                      </div>
                     </div>
-                  </li>
-                </MotionReveal>
+                  </MotionReveal>
+                </li>
               ))}
             </ol>
           </div>
@@ -298,7 +300,7 @@ export function TeamDirectorySection() {
                       <h3 className="type-subhead text-[var(--text-primary)]">
                         {leader.name}
                       </h3>
-                      <span className="rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-orange)]">
+                      <span className="rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-accent)]">
                         {leader.experience}
                       </span>
                     </div>
@@ -317,7 +319,7 @@ export function TeamDirectorySection() {
 
         {/* Operations Specialists */}
         <div data-cursor-effect="off" className="mt-12">
-          <p className="type-label text-[var(--color-steel)]">
+          <p className="type-label text-[var(--text-steel)]">
             Operations Team
           </p>
           <div className="mt-4 grid gap-6 sm:grid-cols-2">
@@ -340,7 +342,7 @@ export function TeamDirectorySection() {
                     <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                       {member.name}
                     </h3>
-                    <p className="type-label mt-0.5 text-[var(--color-orange)]">
+                    <p className="type-label mt-0.5 text-[var(--text-accent)]">
                       {member.role}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -407,7 +409,7 @@ export function OfficeShowcaseSection() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6">
-                <p className="type-label text-[var(--color-orange)]">
+                <p className="type-label text-[var(--text-accent)]">
                   United States Office
                 </p>
                 <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
@@ -418,7 +420,7 @@ export function OfficeShowcaseSection() {
                 </p>
               </div>
               <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-6">
-                <p className="type-label text-[var(--color-orange)]">
+                <p className="type-label text-[var(--text-accent)]">
                   Bangladesh Office
                 </p>
                 <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">

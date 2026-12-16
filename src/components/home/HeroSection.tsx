@@ -87,7 +87,7 @@ export function HeroSection() {
                   className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-4 text-[var(--color-cream)] sm:p-5"
                 >
                   <div className="flex items-center justify-between px-1 pb-3">
-                    <span className="type-label text-[var(--color-orange)]">
+                    <span className="type-label text-[var(--text-on-dark-accent)]">
                       {HERO_CONTENT.plateLabel}
                     </span>
                     <span className="hidden rounded-[var(--radius-pill)] border border-[var(--border-on-dark)] bg-[var(--color-forest)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-cream)] sm:inline-block">

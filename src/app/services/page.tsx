@@ -10,10 +10,14 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Full-service store management across Amazon FBA, Walmart, eBay, and TikTok Shop covering setup, research, pricing, fulfilment, support, marketing, reporting, and growth.",
+  alternates: {
+    canonical: "/services",
+  },
   openGraph: {
     title: "Services | Pinnacle BD",
     description:
       "Full-service store management across Amazon FBA, Walmart, eBay, and TikTok Shop.",
+    url: "/services",
   },
 };
 

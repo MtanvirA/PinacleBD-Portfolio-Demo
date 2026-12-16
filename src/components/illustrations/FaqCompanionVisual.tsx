@@ -31,10 +31,10 @@ export function FaqCompanionVisual() {
       </svg>
 
       <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs">
-        <span className="font-mono uppercase tracking-wider text-[var(--color-steel)]">
+        <span className="font-mono uppercase tracking-wider text-[var(--text-steel)]">
           Account &amp; Inventory: Yours
         </span>
-        <span className="font-mono uppercase tracking-wider text-[var(--color-orange)]">
+        <span className="font-mono uppercase tracking-wider text-[var(--text-accent)]">
           Execution: Ours
         </span>
       </div>

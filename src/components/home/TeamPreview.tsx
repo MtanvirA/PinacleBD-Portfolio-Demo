@@ -73,7 +73,7 @@ export function TeamPreview() {
                   />
                 </div>
                 <div className="mt-4 space-y-2 p-2">
-                  <p className="type-label text-[var(--color-orange)]">
+                  <p className="type-label text-[var(--text-accent)]">
                     In-House Execution
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-muted)]">
@@ -109,7 +109,7 @@ export function TeamPreview() {
                       <h3 className="text-base font-semibold text-[var(--text-primary)]">
                         {leader.name}
                       </h3>
-                      <span className="rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[10px] text-[var(--color-orange)]">
+                      <span className="rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-accent)]">
                         {leader.experience}
                       </span>
                     </div>

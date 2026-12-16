@@ -20,8 +20,8 @@ export function IconLink({
       className={cn(
         "group inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 transition-colors duration-200",
         tone === "dark"
-          ? "text-[var(--color-cream)] decoration-[var(--border-on-dark)] hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
-          : "text-[var(--color-forest)] decoration-[var(--border-strong)] hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]",
+          ? "text-[var(--color-cream)] decoration-[var(--border-on-dark)] hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
+          : "text-[var(--color-forest)] decoration-[var(--border-strong)] hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]",
         className,
       )}
     >

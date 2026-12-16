@@ -23,7 +23,7 @@ export function PostLaunchSection() {
             <MotionReveal key={pillar.index} direction="up" delay={idx * 0.08}>
               <article className="flex h-full flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-7">
                 <div>
-                  <span className="font-mono text-xs font-semibold text-[var(--color-orange)]">
+                  <span className="font-mono text-xs font-semibold text-[var(--text-accent)]">
                     {pillar.index}
                   </span>
                   <h3 className="type-subhead mt-3 text-[var(--text-primary)]">

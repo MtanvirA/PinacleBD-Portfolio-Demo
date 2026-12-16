@@ -79,8 +79,8 @@ export function MarketplaceOverview() {
                         className={cn(
                           "type-label",
                           isDark
-                            ? "text-[var(--color-orange)]"
-                            : "text-[var(--illus-teal)]",
+                            ? "text-[var(--text-on-dark-accent)]"
+                            : "text-[var(--text-steel)]",
                         )}
                       >
                         {item.index} · {item.suitedTo}
@@ -124,7 +124,7 @@ export function MarketplaceOverview() {
                             "type-label",
                             isDark
                               ? "text-[var(--text-on-dark-muted)]"
-                              : "text-[var(--color-steel)]",
+                              : "text-[var(--text-steel)]",
                           )}
                         >
                           What decides it
@@ -139,7 +139,7 @@ export function MarketplaceOverview() {
                             "type-label",
                             isDark
                               ? "text-[var(--text-on-dark-muted)]"
-                              : "text-[var(--color-steel)]",
+                              : "text-[var(--text-steel)]",
                           )}
                         >
                           What we run

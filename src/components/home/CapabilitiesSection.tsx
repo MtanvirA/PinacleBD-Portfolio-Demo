@@ -34,7 +34,7 @@ export function CapabilitiesSection() {
               data-cursor-effect="off"
               className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-5"
             >
-              <p className="type-label text-[var(--color-steel)]">
+              <p className="type-label text-[var(--text-steel)]">
                 Division of Responsibility
               </p>
               <p className="mt-2 text-sm text-[var(--text-primary)]">

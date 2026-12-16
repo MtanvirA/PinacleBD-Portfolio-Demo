@@ -209,7 +209,7 @@ export function ConsultationForm() {
   };
 
   const inputBaseClass =
-    "w-full rounded-[var(--radius-sm)] border bg-[var(--bg-main)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-forest)]";
+    "w-full rounded-[var(--radius-sm)] border bg-[var(--bg-main)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-forest)]";
 
   return (
     <div
@@ -218,7 +218,7 @@ export function ConsultationForm() {
       className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:p-10"
     >
       <div className="space-y-2 border-b border-[var(--border-subtle)] pb-6">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-orange)]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-accent)]">
           Consultation Intake
         </p>
         <h2
@@ -232,7 +232,7 @@ export function ConsultationForm() {
           to open your email app addressed to{" "}
           <a
             href={`mailto:${siteConfig.contact.email}`}
-            className="font-medium text-[var(--color-forest)] underline underline-offset-4 hover:text-[var(--color-orange)]"
+            className="font-medium text-[var(--color-forest)] underline underline-offset-4 hover:text-[var(--text-accent)]"
           >
             {siteConfig.contact.email}
           </a>
@@ -247,7 +247,7 @@ export function ConsultationForm() {
               htmlFor="contact-full-name"
               className="mb-1.5 block text-sm font-medium text-[var(--text-primary)]"
             >
-              Full name <span className="text-[var(--color-orange)]">*</span>
+              Full name <span className="text-[var(--text-accent)]">*</span>
             </label>
             <input
               id="contact-full-name"
@@ -272,7 +272,7 @@ export function ConsultationForm() {
               <p
                 id="error-full-name"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+                className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
               >
                 {errors.fullName}
               </p>
@@ -284,7 +284,7 @@ export function ConsultationForm() {
               htmlFor="contact-email"
               className="mb-1.5 block text-sm font-medium text-[var(--text-primary)]"
             >
-              Email address <span className="text-[var(--color-orange)]">*</span>
+              Email address <span className="text-[var(--text-accent)]">*</span>
             </label>
             <input
               id="contact-email"
@@ -309,7 +309,7 @@ export function ConsultationForm() {
               <p
                 id="error-email"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+                className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
               >
                 {errors.email}
               </p>
@@ -350,7 +350,7 @@ export function ConsultationForm() {
               <p
                 id="error-phone"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+                className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
               >
                 {errors.phone}
               </p>
@@ -363,7 +363,7 @@ export function ConsultationForm() {
               className="mb-1.5 block text-sm font-medium text-[var(--text-primary)]"
             >
               Preferred marketplace{" "}
-              <span className="text-[var(--color-orange)]">*</span>
+              <span className="text-[var(--text-accent)]">*</span>
             </label>
             <select
               id="contact-marketplace"
@@ -396,7 +396,7 @@ export function ConsultationForm() {
               <p
                 id="error-marketplace"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+                className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
               >
                 {errors.marketplace}
               </p>
@@ -409,7 +409,7 @@ export function ConsultationForm() {
             htmlFor="contact-inquiry-type"
             className="mb-1.5 block text-sm font-medium text-[var(--text-primary)]"
           >
-            Type of inquiry <span className="text-[var(--color-orange)]">*</span>
+            Type of inquiry <span className="text-[var(--text-accent)]">*</span>
           </label>
           <select
             id="contact-inquiry-type"
@@ -442,7 +442,7 @@ export function ConsultationForm() {
             <p
               id="error-inquiry-type"
               role="alert"
-              className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+              className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
             >
               {errors.inquiryType}
             </p>
@@ -455,7 +455,7 @@ export function ConsultationForm() {
               htmlFor="contact-message"
               className="block text-sm font-medium text-[var(--text-primary)]"
             >
-              Message <span className="text-[var(--color-orange)]">*</span>
+              Message <span className="text-[var(--text-accent)]">*</span>
             </label>
             <span className="font-mono text-xs text-[var(--text-muted)]">
               {values.message.length}/{MAX_MESSAGE_LENGTH}
@@ -484,7 +484,7 @@ export function ConsultationForm() {
             <p
               id="error-message"
               role="alert"
-              className="mt-1.5 text-xs font-medium text-[var(--color-orange)]"
+              className="mt-1.5 text-xs font-medium text-[var(--text-accent)]"
             >
               {errors.message}
             </p>
@@ -581,7 +581,7 @@ export function ConsultationForm() {
             </Button>
             <a
               href={prepared.mailtoHref}
-              className="text-sm font-semibold text-[var(--color-forest)] underline underline-offset-4 hover:text-[var(--color-orange)]"
+              className="text-sm font-semibold text-[var(--color-forest)] underline underline-offset-4 hover:text-[var(--text-accent)]"
             >
               Open email app again -&gt;
             </a>
@@ -591,7 +591,7 @@ export function ConsultationForm() {
               </span>
             ) : null}
             {copiedState === "error" ? (
-              <span className="font-mono text-xs text-[var(--color-orange)]">
+              <span className="font-mono text-xs text-[var(--text-accent)]">
                 Clipboard access unavailable; select and copy the text above.
               </span>
             ) : null}

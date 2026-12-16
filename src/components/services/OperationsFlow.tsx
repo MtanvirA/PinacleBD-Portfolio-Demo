@@ -53,7 +53,7 @@ export function OperationsFlowSection() {
               <MotionReveal key={item.step} direction="up" delay={idx * 0.06}>
                 <div className="flex h-full flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-on-dark)] bg-[var(--surface-dark-card)] p-5">
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[var(--color-orange)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--text-on-dark-accent)]">
                       {item.step}
                     </span>
                     <h3 className="mt-2 text-base font-semibold text-[var(--color-cream)]">

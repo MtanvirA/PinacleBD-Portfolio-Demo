@@ -67,7 +67,7 @@ export function BlogExplorer({
             >
               <div className="space-y-5 lg:col-span-6">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-1 text-[var(--color-orange)]">
+                  <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-1 text-[var(--text-on-dark-accent)]">
                     Featured · {featured.category}
                   </span>
                   <span className="font-mono text-xs text-[var(--illus-mint)]">
@@ -229,7 +229,7 @@ export function BlogExplorer({
                     </Link>
 
                     <div className="mt-5 flex items-center justify-between gap-2">
-                      <span className="type-label text-[var(--color-orange)]">
+                      <span className="type-label text-[var(--text-accent)]">
                         {article.category}
                       </span>
                       <span className="font-mono text-[11px] text-[var(--text-muted)]">
@@ -265,7 +265,7 @@ export function BlogExplorer({
           {/* Incomplete Source Entry Notice */}
           {pendingArticles.length > 0 && selectedCategory === "All" && query.trim() === "" ? (
             <div data-cursor-effect="off" className="mt-12">
-              <p className="type-label text-[var(--color-steel)]">
+              <p className="type-label text-[var(--text-steel)]">
                 Pending Source Capture
               </p>
               <div className="mt-3 grid gap-6">
@@ -275,7 +275,7 @@ export function BlogExplorer({
                     className="rounded-[var(--radius-lg)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="type-label text-[var(--color-steel)]">
+                      <span className="type-label text-[var(--text-steel)]">
                         {item.category} · {item.publishedAt}
                       </span>
                       <span className="rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">

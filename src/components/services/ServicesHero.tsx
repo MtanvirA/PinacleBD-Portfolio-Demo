@@ -56,7 +56,7 @@ export function ServicesHero() {
               <MotionReveal direction="right" clip>
                 <div className="rounded-[var(--radius-xl)] border border-[var(--color-forest)] bg-[var(--illus-ink)] p-4 text-[var(--color-cream)] sm:p-5">
                   <div className="flex items-center justify-between px-1 pb-3">
-                    <span className="type-label text-[var(--color-orange)]">
+                    <span className="type-label text-[var(--text-on-dark-accent)]">
                       Integrated Operating System
                     </span>
                     <span className="font-mono text-[11px] text-[var(--illus-mint)]">

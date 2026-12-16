@@ -25,9 +25,12 @@
   --surface-dark-card: #153728;
 
   --text-primary: #14221B;
-  --text-muted: #5D6C75;
+  --text-muted: #435057;
+  --text-accent: #8F3E0C;
+  --text-steel: #375E6E;
   --text-on-dark: #F1E4CA;
   --text-on-dark-muted: #C7D1C8;
+  --text-on-dark-accent: #F4A266;
 
   --border-subtle: rgba(28, 72, 52, 0.16);
   --border-strong: rgba(28, 72, 52, 0.34);

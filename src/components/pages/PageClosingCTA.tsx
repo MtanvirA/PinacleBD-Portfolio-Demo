@@ -68,7 +68,7 @@ export function PageClosingCTA({
                       <dd className="mt-1 font-medium text-[var(--text-on-dark)]">
                         <a
                           href={`mailto:${siteConfig.contact.email}`}
-                          className="hover:text-[var(--color-orange)]"
+                          className="hover:text-[var(--text-accent)]"
                         >
                           {siteConfig.contact.email}
                         </a>
@@ -81,7 +81,7 @@ export function PageClosingCTA({
                       <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
                         <a
                           href={siteConfig.contact.usPhoneHref}
-                          className="hover:text-[var(--color-orange)]"
+                          className="hover:text-[var(--text-accent)]"
                         >
                           {siteConfig.contact.usPhone}
                         </a>
@@ -94,7 +94,7 @@ export function PageClosingCTA({
                       <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
                         <a
                           href={siteConfig.contact.bdPhoneHref}
-                          className="hover:text-[var(--color-orange)]"
+                          className="hover:text-[var(--text-accent)]"
                         >
                           {siteConfig.contact.bdPhone}
                         </a>

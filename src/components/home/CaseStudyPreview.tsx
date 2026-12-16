@@ -130,7 +130,7 @@ export function CaseStudyPreview() {
                           "type-label whitespace-nowrap rounded-[var(--radius-pill)] border px-3 py-1",
                           isPrimary
                             ? "border-[var(--border-on-dark)] text-[var(--color-cream)]"
-                            : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                            : "border-[var(--border-subtle)] text-[var(--text-steel)]",
                         )}
                       >
                         {study.marketplace}
@@ -172,7 +172,14 @@ export function CaseStudyPreview() {
                         >
                           {study.reportedSales}
                         </p>
-                        <p className="type-label mt-2 text-[var(--color-orange)]">
+                        <p
+                          className={cn(
+                            "type-label mt-2",
+                            isPrimary
+                              ? "text-[var(--text-on-dark-accent)]"
+                              : "text-[var(--text-accent)]",
+                          )}
+                        >
                           {study.reportedLabel}
                         </p>
                       </div>
@@ -208,7 +215,7 @@ export function CaseStudyPreview() {
                             "type-label",
                             isPrimary
                               ? "text-[var(--text-on-dark-muted)]"
-                              : "text-[var(--color-steel)]",
+                              : "text-[var(--text-steel)]",
                           )}
                         >
                           Initial Capital
@@ -223,7 +230,7 @@ export function CaseStudyPreview() {
                             "type-label",
                             isPrimary
                               ? "text-[var(--text-on-dark-muted)]"
-                              : "text-[var(--color-steel)]",
+                              : "text-[var(--text-steel)]",
                           )}
                         >
                           Cumulative Deployed

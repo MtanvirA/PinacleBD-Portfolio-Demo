@@ -52,7 +52,7 @@ export function ArticleTOC({ sections }: ArticleTOCProps) {
                 href={`#${section.id}`}
                 className="flex items-baseline gap-2 text-[var(--text-muted)] hover:text-[var(--color-forest)]"
               >
-                <span className="font-mono text-xs text-[var(--color-orange)]">
+                <span className="font-mono text-xs text-[var(--text-accent)]">
                   0{idx + 1}
                 </span>
                 <span>{section.heading}</span>
@@ -68,7 +68,7 @@ export function ArticleTOC({ sections }: ArticleTOCProps) {
         className="sticky top-28 hidden lg:col-span-4 lg:block"
       >
         <div className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-6">
-          <p className="type-label text-[var(--color-orange)]">
+          <p className="type-label text-[var(--text-accent)]">
             Contents
           </p>
           <nav aria-label="Table of contents" className="mt-4">
@@ -86,7 +86,7 @@ export function ArticleTOC({ sections }: ArticleTOCProps) {
                           : "border-transparent text-[var(--text-muted)] hover:text-[var(--color-forest)]",
                       )}
                     >
-                      <span className="font-mono text-[11px] text-[var(--color-orange)]">
+                      <span className="font-mono text-[11px] text-[var(--text-accent)]">
                         0{idx + 1}
                       </span>
                       <span>{section.heading}</span>

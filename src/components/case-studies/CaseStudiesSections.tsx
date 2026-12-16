@@ -48,7 +48,7 @@ export function CaseStudiesHero() {
               data-cursor-effect="off"
               className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-5"
             >
-              <p className="type-label text-[var(--color-orange)]">
+              <p className="type-label text-[var(--text-accent)]">
                 Financial Qualification
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -75,7 +75,7 @@ export function FeaturedCaseStudy({ study }: { study: CaseStudyRecord }) {
           >
             <div className="space-y-5 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-1 text-[var(--color-orange)]">
+                <span className="type-label rounded-[var(--radius-pill)] border border-[var(--color-orange)] px-3 py-1 text-[var(--text-accent)]">
                   Featured Record · {study.marketplace}
                 </span>
                 <span className="font-mono text-xs text-[var(--illus-mint)]">
@@ -87,7 +87,7 @@ export function FeaturedCaseStudy({ study }: { study: CaseStudyRecord }) {
                 <p className="type-stat text-5xl text-[var(--color-cream)] sm:text-6xl">
                   {study.reportedSalesDisplay}
                 </p>
-                <p className="type-label mt-2 text-[var(--color-orange)]">
+                <p className="type-label mt-2 text-[var(--text-accent)]">
                   Reported Amazon sales (not net profit)
                 </p>
               </div>
@@ -186,7 +186,7 @@ export function SecondaryCaseStudy({ study }: { study: CaseStudyRecord }) {
 
             <div className="space-y-5 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="type-label rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3 py-1 text-[var(--color-steel)]">
+                <span className="type-label rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3 py-1 text-[var(--text-steel)]">
                   Partner Record · {study.marketplace}
                 </span>
                 <span className="font-mono text-xs text-[var(--text-muted)]">
@@ -198,7 +198,7 @@ export function SecondaryCaseStudy({ study }: { study: CaseStudyRecord }) {
                 <p className="type-stat text-5xl text-[var(--color-forest)]">
                   {study.reportedSalesDisplay}
                 </p>
-                <p className="type-label mt-2 text-[var(--color-orange)]">
+                <p className="type-label mt-2 text-[var(--text-accent)]">
                   Reported Amazon sales (not net profit)
                 </p>
               </div>
@@ -213,7 +213,7 @@ export function SecondaryCaseStudy({ study }: { study: CaseStudyRecord }) {
 
               <dl className="grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-4 text-xs sm:grid-cols-3">
                 <div>
-                  <dt className="type-label text-[var(--color-steel)]">
+                  <dt className="type-label text-[var(--text-steel)]">
                     Initial Capital
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)]">
@@ -221,7 +221,7 @@ export function SecondaryCaseStudy({ study }: { study: CaseStudyRecord }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="type-label text-[var(--color-steel)]">
+                  <dt className="type-label text-[var(--text-steel)]">
                     Cumulative Deployed
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)]">
@@ -229,7 +229,7 @@ export function SecondaryCaseStudy({ study }: { study: CaseStudyRecord }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="type-label text-[var(--color-steel)]">
+                  <dt className="type-label text-[var(--text-steel)]">
                     Operating Period
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)]">
@@ -277,7 +277,7 @@ export function CaseStudyComparison() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
                 <tr>
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-wider text-[var(--color-steel)]">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-wider text-[var(--text-steel)]">
                     Metric
                   </th>
                   <th className="px-5 py-4 font-semibold text-[var(--color-forest)]">
@@ -342,7 +342,7 @@ export function CaseStudyComparison() {
 
           {/* Proportional Capital vs. Reported Sales Visual */}
           <div className="rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-6 lg:col-span-5">
-            <p className="type-label text-[var(--color-orange)]">
+            <p className="type-label text-[var(--text-accent)]">
               Capital vs. Reported Sales Scale
             </p>
             <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -409,7 +409,7 @@ export function CaseStudyComparison() {
                             style={{ width: `${salesPct}%` }}
                           />
                         </div>
-                        <span className="shrink-0 font-mono font-semibold text-[var(--color-orange)]">
+                        <span className="shrink-0 font-mono font-semibold text-[var(--text-accent)]">
                           {study.reportedSalesDisplay}
                         </span>
                       </div>

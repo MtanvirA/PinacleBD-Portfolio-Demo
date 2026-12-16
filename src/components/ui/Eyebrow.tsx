@@ -28,7 +28,16 @@ export function Eyebrow({
         className="inline-block h-2 w-2 shrink-0 bg-[var(--color-orange)]"
       />
       {index ? (
-        <span className="tabular-nums text-[var(--color-orange)]">{index}</span>
+        <span
+          className={cn(
+            "tabular-nums",
+            tone === "dark"
+              ? "text-[var(--text-on-dark-accent)]"
+              : "text-[var(--text-accent)]",
+          )}
+        >
+          {index}
+        </span>
       ) : null}
       <span>{label}</span>
     </div>

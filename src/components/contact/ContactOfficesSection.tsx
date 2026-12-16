@@ -43,7 +43,7 @@ export function ContactOfficesSection() {
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-orange)]">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-accent)]">
                       {office.region}
                     </span>
                     <span className="font-mono text-xs text-[var(--text-muted)]">
@@ -79,7 +79,7 @@ export function ContactOfficesSection() {
                       <dd className="mt-1 font-mono text-sm text-[var(--color-forest)]">
                         <a
                           href={office.phoneHref}
-                          className="underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                          className="underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                         >
                           {office.phone}
                         </a>
@@ -93,7 +93,7 @@ export function ContactOfficesSection() {
                     href={office.directionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-orange)] hover:decoration-[var(--color-orange)]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-forest)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text-accent)] hover:decoration-[var(--color-orange)]"
                   >
                     <span>Open directions</span>
                     <span aria-hidden="true">-&gt;</span>
@@ -104,7 +104,7 @@ export function ContactOfficesSection() {
                       href={office.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[var(--color-forest)] transition-colors hover:text-[var(--color-orange)]"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[var(--color-forest)] transition-colors hover:text-[var(--text-accent)]"
                     >
                       <span>Message on WhatsApp</span>
                       <span aria-hidden="true">-&gt;</span>

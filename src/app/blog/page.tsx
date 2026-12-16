@@ -13,10 +13,14 @@ export const metadata: Metadata = {
   title: "Insights",
   description:
     "Notes from operating marketplace stores: product screening, monthly reporting structure, marketplace selection, and account health.",
+  alternates: {
+    canonical: "/blog",
+  },
   openGraph: {
     title: "Insights | Pinnacle BD",
     description:
       "Notes from operating marketplace stores across Amazon, Walmart, eBay, and TikTok Shop.",
+    url: "/blog",
   },
 };
 
