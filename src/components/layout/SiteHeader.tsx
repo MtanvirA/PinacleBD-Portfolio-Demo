@@ -63,7 +63,7 @@ export function SiteHeader() {
         <div className="flex h-20 items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center rounded-[2px] py-1"
+            className="inline-flex shrink-0 items-center rounded-[3px] border border-[var(--border-subtle)] bg-[#FFFFFF] px-2.5 py-1.5"
             aria-label="Pinnacle BD — Home"
           >
             <Image
@@ -72,7 +72,7 @@ export function SiteHeader() {
               width={198}
               height={52}
               priority
-              className="h-8 w-auto"
+              className="h-7 w-auto"
             />
           </Link>
 

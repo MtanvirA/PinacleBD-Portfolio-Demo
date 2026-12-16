@@ -176,3 +176,18 @@ body {
     transform: translateY(0);
   }
 }
+
+/* Hero Network: Static composition on reduced-motion or touch devices */
+.hero-static-fallback {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hero-static-fallback {
+    display: block;
+  }
+
+  .hero-interactive-network {
+    display: none;
+  }
+}

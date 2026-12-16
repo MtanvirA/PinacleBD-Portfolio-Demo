@@ -22,7 +22,7 @@ export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
     if (prefersReduced) return;
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) return;
+    if (rect.top < window.innerHeight) return;
 
     el.classList.remove("is-revealed");
     el.classList.add("is-pending");
@@ -30,13 +30,13 @@ export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         const latest = entries.at(-1);
-        if (latest?.isIntersecting) {
+        if (latest?.isIntersecting || (latest && latest.boundingClientRect.top < window.innerHeight)) {
           el.classList.remove("is-pending");
           el.classList.add("is-revealed");
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+      { threshold: 0.01 },
     );
 
     observer.observe(el);
