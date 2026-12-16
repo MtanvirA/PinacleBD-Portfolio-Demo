@@ -34,7 +34,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-16 sm:py-20 lg:py-24",
+        "overflow-x-clip py-16 sm:py-20 lg:py-24",
         TONE_CLASSES[tone],
         borderClass,
         className,

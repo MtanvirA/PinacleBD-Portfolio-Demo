@@ -13,6 +13,7 @@ interface PageClosingCTAProps {
   description: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  showContactStrip?: boolean;
 }
 
 export function PageClosingCTA({
@@ -21,6 +22,7 @@ export function PageClosingCTA({
   description,
   primaryCta = { label: "Book a Consultation", href: "/contact" },
   secondaryCta,
+  showContactStrip = true,
 }: PageClosingCTAProps) {
   return (
     <Section tone="cream" bordered>
@@ -57,47 +59,49 @@ export function PageClosingCTA({
                   ) : null}
                 </div>
 
-                <dl className="grid gap-4 border-t border-[var(--border-on-dark)] pt-5 text-sm text-[var(--text-on-dark-muted)] sm:grid-cols-3">
-                  <div>
-                    <dt className="type-label text-[var(--text-on-dark-muted)]">
-                      Email
-                    </dt>
-                    <dd className="mt-1 font-medium text-[var(--text-on-dark)]">
-                      <a
-                        href={`mailto:${siteConfig.contact.email}`}
-                        className="hover:text-[var(--color-orange)]"
-                      >
-                        {siteConfig.contact.email}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="type-label text-[var(--text-on-dark-muted)]">
-                      United States
-                    </dt>
-                    <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
-                      <a
-                        href={siteConfig.contact.usPhoneHref}
-                        className="hover:text-[var(--color-orange)]"
-                      >
-                        {siteConfig.contact.usPhone}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="type-label text-[var(--text-on-dark-muted)]">
-                      Bangladesh / WhatsApp
-                    </dt>
-                    <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
-                      <a
-                        href={siteConfig.contact.bdPhoneHref}
-                        className="hover:text-[var(--color-orange)]"
-                      >
-                        {siteConfig.contact.bdPhone}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
+                {showContactStrip ? (
+                  <dl className="grid gap-4 border-t border-[var(--border-on-dark)] pt-5 text-sm text-[var(--text-on-dark-muted)] sm:grid-cols-3">
+                    <div>
+                      <dt className="type-label text-[var(--text-on-dark-muted)]">
+                        Email
+                      </dt>
+                      <dd className="mt-1 font-medium text-[var(--text-on-dark)]">
+                        <a
+                          href={`mailto:${siteConfig.contact.email}`}
+                          className="hover:text-[var(--color-orange)]"
+                        >
+                          {siteConfig.contact.email}
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="type-label text-[var(--text-on-dark-muted)]">
+                        United States
+                      </dt>
+                      <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
+                        <a
+                          href={siteConfig.contact.usPhoneHref}
+                          className="hover:text-[var(--color-orange)]"
+                        >
+                          {siteConfig.contact.usPhone}
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="type-label text-[var(--text-on-dark-muted)]">
+                        Bangladesh / WhatsApp
+                      </dt>
+                      <dd className="mt-1 font-mono text-xs text-[var(--text-on-dark)]">
+                        <a
+                          href={siteConfig.contact.bdPhoneHref}
+                          className="hover:text-[var(--color-orange)]"
+                        >
+                          {siteConfig.contact.bdPhone}
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                ) : null}
               </div>
 
               <div className="lg:col-span-6">

@@ -275,7 +275,7 @@ export const CASE_STUDIES_PREVIEW: readonly CaseStudySummary[] = [
       "The client started with $30,000 in initial capital. As the store developed and continued to perform, capital was progressively reinvested and redeployed into the operation.",
     caveat:
       "Individual results vary. $1.2M represents reported sales/revenue, not net profit, and is not a guarantee of future performance.",
-    href: "/case-studies",
+    href: "/case-studies/from-30k-start-to-1-2m-amazon-sales",
   },
   {
     id: "case-717k",
@@ -290,7 +290,7 @@ export const CASE_STUDIES_PREVIEW: readonly CaseStudySummary[] = [
       "After nearly two years of working with several teams and seeing stores damaged or shut down, this client started with $20,000 and progressively rolled capital to $110,000.",
     caveat:
       "Individual results vary. $717,000 represents reported sales/revenue, not net profit, and is not a guarantee of future performance.",
-    href: "/case-studies",
+    href: "/case-studies/from-20k-start-to-717k-amazon-sales",
   },
 ] as const;
 
@@ -427,12 +427,6 @@ export const PLANS_PREVIEW: readonly PlanTier[] = [
   },
 ] as const;
 
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
 export const MARQUEE_ITEMS: readonly string[] = [
   "MARKETPLACE OPERATIONS",
   "PRODUCT RESEARCH",
@@ -441,43 +435,4 @@ export const MARQUEE_ITEMS: readonly string[] = [
   "ACCOUNT HEALTH",
   "MONTHLY REPORTING",
   "BUSINESS GROWTH",
-] as const;
-
-export const HOMEPAGE_FAQS: readonly FaqItem[] = [
-  {
-    id: "how-service-works",
-    question: "How does the service actually work?",
-    answer:
-      "We manage every part of the store: setup, product research, supplier management, listing optimization, inventory, customer support and ongoing growth. You own the business. We run the daily operation.",
-  },
-  {
-    id: "which-marketplace",
-    question: "Which marketplace should I choose?",
-    answer:
-      "That depends on your capital, your timeline and your tolerance for risk. During the consultation we recommend one, and we will say so plainly if none of the four is a good fit for you right now.",
-  },
-  {
-    id: "own-my-store",
-    question: "Do I own my store?",
-    answer:
-      "Yes. The account, the inventory and the profit are yours. Pinnacle operates the store on your behalf under an agreement that you can end.",
-  },
-  {
-    id: "how-pinnacle-paid",
-    question: "How is Pinnacle paid?",
-    answer:
-      "We take an agreed share of the store profit, so we earn only when the store earns. The exact split is set out in your agreement and confirmed with you before anything is signed.",
-  },
-  {
-    id: "how-much-time",
-    question: "How much of my time does this take?",
-    answer:
-      "Onboarding takes a few hours spread across the first two weeks. After that your involvement is limited to reviewing the monthly report and approving decisions that change the direction of the store.",
-  },
-  {
-    id: "time-before-trading",
-    question: "How long before the store is trading?",
-    answer:
-      "Setup and marketplace approval timelines differ by platform. We give you a realistic date during the consultation rather than a marketing one, and volume builds from there rather than on day one.",
-  },
 ] as const;
