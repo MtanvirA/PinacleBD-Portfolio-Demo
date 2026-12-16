@@ -1,38 +1,49 @@
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { MotionReveal } from "@/components/motion/MotionReveal";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CAPABILITIES } from "@/content/home";
-import { OperationsVisualization } from "./OperationsVisualization";
+import { CapabilitiesAccordion } from "./CapabilitiesAccordion";
 
 export function CapabilitiesSection() {
   return (
     <Section tone="cream" bordered>
       <Container>
-        <Reveal>
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <SectionHeading
-                index="03"
-                eyebrow="What We Handle"
-                title="Eight jobs, not one."
-                description="Running a marketplace store is not one task. It is eight, running at once, every day. You approve the strategy; our team carries all eight under your store name."
-              />
-            </div>
-            <div className="border-l-2 border-[var(--color-forest)] pl-4 lg:col-span-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-4 lg:col-span-8">
+            <MotionReveal direction="down">
+              <Eyebrow index="03" label="What We Handle" />
+            </MotionReveal>
+            <TextReveal
+              as="h2"
+              lines={["Eight jobs, not one."]}
+              className="type-section text-[var(--text-primary)]"
+            />
+            <MotionReveal direction="up" delay={0.1}>
+              <p className="type-body max-w-2xl text-[var(--text-muted)]">
+                Running a marketplace store is not one task. It is eight,
+                running at once, every day. You approve the strategy; our team
+                carries all eight under your store name.
+              </p>
+            </MotionReveal>
+          </div>
+
+          <MotionReveal direction="right" delay={0.14} className="lg:col-span-4">
+            <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-5">
               <p className="type-label text-[var(--color-steel)]">
                 Division of Responsibility
               </p>
-              <p className="mt-1 text-sm text-[var(--text-primary)]">
+              <p className="mt-2 text-sm text-[var(--text-primary)]">
                 <strong>Yours:</strong> Account, inventory, profit.{" "}
                 <strong>Ours:</strong> All eight jobs, every day.
               </p>
             </div>
-          </div>
-        </Reveal>
+          </MotionReveal>
+        </div>
 
         <div className="mt-12">
-          <OperationsVisualization capabilities={CAPABILITIES} />
+          <CapabilitiesAccordion capabilities={CAPABILITIES} />
         </div>
       </Container>
     </Section>

@@ -73,7 +73,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-[3px] font-medium tracking-[-0.01em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
+    "group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] font-medium tracking-[-0.01em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
     SIZE_CLASSES[size],
     variant === "text" ? "px-0" : "",
     VARIANT_CLASSES[variant],

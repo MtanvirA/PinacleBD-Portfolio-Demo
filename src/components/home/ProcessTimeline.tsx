@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { useRef, useState } from "react";
+import { MotionReveal } from "@/components/motion/MotionReveal";
 import type { ProcessStage } from "@/content/home";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +23,15 @@ function StageDiagram({ activeIndex }: { activeIndex: number }) {
       fill="none"
       className="h-24 w-full max-w-[280px]"
     >
-      <line x1="28" y1="48" x2="252" y2="48" stroke="#6496AA" strokeOpacity="0.35" strokeWidth="1.5" />
+      <line
+        x1="28"
+        y1="48"
+        x2="252"
+        y2="48"
+        stroke="#6496AA"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+      />
       <line
         x1="28"
         y1="48"
@@ -60,114 +75,124 @@ function StageDiagram({ activeIndex }: { activeIndex: number }) {
 
 export function ProcessTimeline({ stages }: ProcessTimelineProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const stageRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 75%", "end 60%"],
+  });
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReduced) return;
-
-    // Gentle non-trapping scroll progress hint when entering the section
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.at(-1);
-        if (entry?.isIntersecting && entry.intersectionRatio > 0.35) {
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+  const scrollLineScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
   const current = stages[activeIndex];
-  const progressWidth = `${(activeIndex / (stages.length - 1)) * 100}%`;
 
   return (
     <div ref={containerRef}>
-      {/* Desktop Horizontal Editorial Timeline */}
+      {/* Desktop: Scroll-connected progress bar + large rounded alternating panels */}
       <div className="hidden lg:block">
-        <div className="relative pt-4">
-          {/* Base & Progressive Connecting Line */}
-          <div className="absolute inset-x-10 top-[2.15rem] h-[2px] bg-[var(--border-subtle)]">
-            <div
-              className="h-full bg-[var(--color-orange)] transition-all duration-300"
-              style={{ width: progressWidth }}
-            />
+        <div className="mb-8 flex items-center gap-4">
+          <span className="type-label shrink-0 text-[var(--color-steel)]">
+            Stage Progression
+          </span>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-[var(--radius-pill)] bg-[var(--border-subtle)]">
+            {prefersReduced ? (
+              <div
+                className="h-full bg-[var(--color-orange)]"
+                style={{
+                  width: `${((activeIndex + 1) / stages.length) * 100}%`,
+                }}
+              />
+            ) : (
+              <motion.div
+                className="h-full origin-left bg-[var(--color-orange)]"
+                style={{ scaleX: scrollLineScale }}
+              />
+            )}
           </div>
+          <span className="font-mono text-xs text-[var(--text-muted)]">
+            0{activeIndex + 1} / 0{stages.length}
+          </span>
+        </div>
 
-          <div className="relative grid grid-cols-4 gap-6">
-            {stages.map((stage, idx) => {
-              const isActive = idx === activeIndex;
-              const isPassed = idx < activeIndex;
-              return (
+        <div className="grid grid-cols-2 gap-6">
+          {stages.map((stage, idx) => {
+            const isActive = idx === activeIndex;
+            const direction = idx % 2 === 0 ? "left" : "right";
+
+            return (
+              <MotionReveal
+                key={stage.index}
+                direction={direction}
+                delay={idx * 0.06}
+              >
                 <button
-                  key={stage.index}
-                  ref={(node) => {
-                    stageRefs.current[idx] = node;
-                  }}
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "group flex h-full cursor-pointer flex-col items-stretch justify-start text-left transition-colors duration-200",
+                    "group flex h-full w-full cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border p-7 text-left transition-all duration-200 motion-safe:hover:-translate-y-0.5",
+                    isActive
+                      ? "border-[var(--color-forest)] bg-[var(--bg-dark)] text-[var(--text-on-dark)]"
+                      : "border-[var(--border-strong)] bg-[var(--bg-main)] text-[var(--text-primary)] hover:border-[var(--color-forest)]",
                   )}
                 >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={cn(
-                        "relative z-10 inline-flex h-9 w-9 items-center justify-center border font-mono text-xs font-semibold transition-colors duration-200",
-                        isActive
-                          ? "border-[var(--color-orange)] bg-[var(--color-forest)] text-[var(--color-cream)]"
-                          : isPassed
-                            ? "border-[var(--color-forest)] bg-[var(--color-forest)] text-[var(--color-cream)]"
-                            : "border-[var(--border-strong)] bg-[var(--bg-main)] text-[var(--text-primary)] group-hover:border-[var(--color-forest)]",
-                      )}
-                    >
-                      {stage.index}
-                    </span>
-                    <span
-                      className={cn(
-                        "type-label",
-                        stage.ownership === "YOU + US"
-                          ? "text-[var(--color-orange)]"
-                          : "text-[var(--color-steel)]",
-                      )}
-                    >
-                      {stage.ownership}
-                    </span>
-                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={cn(
+                          "inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-xs font-semibold",
+                          isActive
+                            ? "border-[var(--color-orange)] bg-[var(--surface-dark-card)] text-[var(--color-orange)]"
+                            : "border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--color-forest)]",
+                        )}
+                      >
+                        {stage.index}
+                      </span>
+                      <span
+                        className={cn(
+                          "type-label rounded-[var(--radius-pill)] border px-3 py-1",
+                          stage.ownership === "YOU + US"
+                            ? "border-[var(--color-orange)] text-[var(--color-orange)]"
+                            : isActive
+                              ? "border-[var(--border-on-dark)] text-[var(--text-on-dark-muted)]"
+                              : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                        )}
+                      >
+                        {stage.ownership}
+                      </span>
+                    </div>
 
-                  <div
-                    className={cn(
-                      "mt-5 flex-1 border p-5 transition-colors duration-200",
-                      isActive
-                        ? "border-[var(--color-forest)] bg-[var(--bg-main)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-secondary)] group-hover:border-[var(--border-strong)]",
-                    )}
-                  >
-                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                      {stage.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                    <h3 className="type-subhead mt-5">{stage.title}</h3>
+                    <p
+                      className={cn(
+                        "mt-2.5 text-sm leading-relaxed",
+                        isActive
+                          ? "text-[var(--text-on-dark-muted)]"
+                          : "text-[var(--text-muted)]",
+                      )}
+                    >
                       {stage.description}
                     </p>
                   </div>
+
+                  <p
+                    className={cn(
+                      "mt-5 border-t pt-3 font-mono text-xs",
+                      isActive
+                        ? "border-[var(--border-on-dark)] text-[var(--color-cream)]"
+                        : "border-[var(--border-subtle)] text-[var(--color-steel)]",
+                    )}
+                  >
+                    Output: {stage.deliverable}
+                  </p>
                 </button>
-              );
-            })}
-          </div>
+              </MotionReveal>
+            );
+          })}
         </div>
 
         {/* Synchronized Active Stage Summary Strip */}
-        <div className="mt-8 grid items-center gap-6 border border-[var(--border-strong)] bg-[var(--bg-main)] p-6 sm:grid-cols-12">
+        <div className="mt-8 grid items-center gap-6 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-main)] p-6 sm:grid-cols-12">
           <div className="sm:col-span-7">
             <p className="type-label text-[var(--color-orange)]">
               Stage {current.index} · {current.ownership}
@@ -188,30 +213,32 @@ export function ProcessTimeline({ stages }: ProcessTimelineProps) {
         </div>
       </div>
 
-      {/* Mobile & Tablet Vertical Timeline */}
-      <ol className="relative space-y-6 border-s-2 border-[var(--border-strong)] ps-6 lg:hidden">
-        {stages.map((stage) => (
+      {/* Mobile & Tablet Vertical Sequence */}
+      <ol className="relative space-y-5 border-s-2 border-[var(--border-strong)] ps-6 lg:hidden">
+        {stages.map((stage, idx) => (
           <li key={stage.index} className="relative">
             <span
               aria-hidden="true"
-              className="absolute -start-[31px] top-1 inline-flex h-3.5 w-3.5 border-2 border-[var(--color-forest)] bg-[var(--color-orange)]"
+              className="absolute -start-[31px] top-2 inline-flex h-3.5 w-3.5 rounded-full border-2 border-[var(--color-forest)] bg-[var(--color-orange)]"
             />
-            <div className="border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-[var(--color-forest)]">
-                  STAGE {stage.index}
-                </span>
-                <span className="type-label text-[var(--color-orange)]">
-                  {stage.ownership}
-                </span>
+            <MotionReveal direction="up" delay={idx * 0.05}>
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-[var(--color-forest)]">
+                    STAGE {stage.index}
+                  </span>
+                  <span className="type-label text-[var(--color-orange)]">
+                    {stage.ownership}
+                  </span>
+                </div>
+                <h3 className="mt-2 text-base font-semibold text-[var(--text-primary)]">
+                  {stage.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {stage.description}
+                </p>
               </div>
-              <h3 className="mt-2 text-base font-semibold text-[var(--text-primary)]">
-                {stage.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                {stage.description}
-              </p>
-            </div>
+            </MotionReveal>
           </li>
         ))}
       </ol>

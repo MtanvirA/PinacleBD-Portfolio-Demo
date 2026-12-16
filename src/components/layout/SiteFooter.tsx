@@ -13,7 +13,7 @@ export function SiteFooter() {
       <Container>
         <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-5 lg:col-span-4">
-            <div className="inline-flex rounded-[3px] bg-[var(--bg-secondary)] px-3.5 py-2">
+            <div className="inline-flex rounded-[var(--radius-sm)] bg-[#FFFFFF] px-3.5 py-2">
               <Image
                 src="/brand/logo.png"
                 alt="Pinnacle BD"
